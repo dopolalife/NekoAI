@@ -3,6 +3,7 @@
 mod ai;
 mod docs;
 mod vault;
+mod voice;
 use serde_json::Value;
 use std::sync::Mutex;
 use tauri::{AppHandle, Emitter, Manager, WebviewUrl, WebviewWindowBuilder};
@@ -41,7 +42,7 @@ async fn pets(
     top: bool,
     pass: bool,
 ) -> Result<(), String> {
-    if items.len() > 5 || !(72.0..=280.0).contains(&size) {
+    if items.len() > 1 || !(72.0..=280.0).contains(&size) {
         return Err("Limit".into());
     }
     *PETS.lock().unwrap() = items.clone();
@@ -134,7 +135,7 @@ fn main() {
         })
         .invoke_handler(tauri::generate_handler![
             ai::chat,
-            say,
+            voice::say,
             native_voices,
             export_data,
             ai::models,
@@ -198,28 +199,4 @@ fn native_voices() -> Vec<String> {
             .collect();
     }
     vec![]
-}
-#[tauri::command]
-async fn say(text: String, voice: String) -> Result<(), String> {
-    #[cfg(target_os = "macos")]
-    {
-        use std::{
-            io::Write,
-            process::{Command, Stdio},
-        };
-        let mut c = Command::new("/usr/bin/say");
-        if !voice.is_empty() {
-            c.arg("-v").arg(voice);
-        }
-        let mut p = c.stdin(Stdio::piped()).spawn().map_err(|e| e.to_string())?;
-        p.stdin
-            .take()
-            .ok_or("stdin")?
-            .write_all(text.chars().take(3500).collect::<String>().as_bytes())
-            .map_err(|e| e.to_string())?;
-        if p.wait().map_err(|e| e.to_string())?.success() {
-            return Ok(());
-        }
-    }
-    Err("Voice unavailable".into())
 }

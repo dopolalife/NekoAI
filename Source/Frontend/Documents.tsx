@@ -4,12 +4,12 @@ import { open, confirm } from '@tauri-apps/plugin-dialog'
 import { FolderOpen, FilePlus2, FileText, ArrowUpRight, Undo2, Copy, Search } from 'lucide-react'
 import './docs.css'
 
-type Props = {paths:string[], en:boolean, onAttach:(text:string)=>void}
+type Props = {reactTo:(event:'inspect'|'copy'|'undo')=>void,paths:string[], en:boolean, onAttach:(text:string)=>void}
 type Row = {source:string, name:string, hash:string, folder:string, text:string, warning:string, dates:string[], duplicate:boolean, selected:boolean}
 type Batch = {time:number, count:number}
 type ResultInfo = {count:number, issues:string[]}
 
-export default function Documents({paths, en, onAttach}:Props) {
+export default function Documents({reactTo,paths, en, onAttach}:Props) {
   const [rows, setRows] = useState<Row[]>([])
   const [batch, setBatch] = useState<Batch[]>([])
   const [query, setQuery] = useState('')
@@ -36,6 +36,7 @@ export default function Documents({paths, en, onAttach}:Props) {
     setQuery('')
     setLast(list)
     const [result, warnings] = await invoke<[Row[],string[]]>('inspect_documents',{paths:list,ocr,en})
+    if(result.length)reactTo("inspect")
     setRows(result.map(r=>({...r,selected:!r.duplicate})))
     setIssues(warnings)
     if(!result.length) setStatus(t('Nessun file leggibile','No readable files'))
@@ -59,6 +60,7 @@ export default function Documents({paths, en, onAttach}:Props) {
     const plans=selected.map(({name,folder,source,hash})=>({name,folder,source,hash}))
     const result=await invoke<ResultInfo>('copy_documents',{plans,root})
     setIssues(result.issues)
+    if(result.count)reactTo('copy')
     setStatus(t('Copie create','Copies created')+' · '+result.count)
     if (!result.issues.length) setRows(prev=>prev.map(r=>({...r,selected:false})))
     await readLog()
@@ -67,6 +69,7 @@ export default function Documents({paths, en, onAttach}:Props) {
     if (!await confirm(t('Eliminare solo le copie ancora identiche agli originali? Le cartelle restano.','Delete only copies still identical to the originals? Folders will remain.'),{title:'NekoAI',kind:'warning'}))return
     const result=await invoke<ResultInfo>('undo_documents',{time})
     setIssues(result.issues)
+    if(result.count)reactTo('undo')
     setStatus(t('Copie rimosse','Copies removed')+' · '+result.count)
     await readLog()
   }
