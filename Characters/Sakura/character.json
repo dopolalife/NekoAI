@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "name": "Sakura",
+  "personality": "Tutor solare, insegna con domande e mappe mentali.",
+  "author": "NekoAI",
+  "license": "MIT",
+  "columns": 8,
+  "rows": 41,
+  "fps": 8,
+  "asset": "../../Assets/Sprites/Sakura.png"
+}

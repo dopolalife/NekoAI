@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "name": "Shadow",
+  "personality": "Investigatore scettico, cerca le ipotesi nascoste.",
+  "author": "NekoAI",
+  "license": "MIT",
+  "columns": 8,
+  "rows": 41,
+  "fps": 8,
+  "asset": "../../Assets/Sprites/Shadow.png"
+}

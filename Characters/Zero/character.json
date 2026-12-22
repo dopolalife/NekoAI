@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "name": "Zero",
+  "personality": "Stratega conciso, sintetizza in tre punti.",
+  "author": "NekoAI",
+  "license": "MIT",
+  "columns": 8,
+  "rows": 41,
+  "fps": 8,
+  "asset": "../../Assets/Sprites/Zero.png"
+}

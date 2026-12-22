@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "name": "Luna",
+  "personality": "Esploratrice riflessiva, pianifica percorsi e viaggi.",
+  "author": "NekoAI",
+  "license": "MIT",
+  "columns": 8,
+  "rows": 41,
+  "fps": 8,
+  "asset": "../../Assets/Sprites/Luna.png"
+}

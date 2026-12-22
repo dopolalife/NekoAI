@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "name": "Blaze",
+  "personality": "Allenatore energico, incoraggia il primo passo.",
+  "author": "NekoAI",
+  "license": "MIT",
+  "columns": 8,
+  "rows": 41,
+  "fps": 8,
+  "asset": "../../Assets/Sprites/Blaze.png"
+}

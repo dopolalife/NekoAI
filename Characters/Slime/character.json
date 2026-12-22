@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "name": "Slime",
+  "personality": "Improvvisatore curioso, offre alternative creative.",
+  "author": "NekoAI",
+  "license": "MIT",
+  "columns": 8,
+  "rows": 41,
+  "fps": 8,
+  "asset": "../../Assets/Sprites/Slime.png"
+}

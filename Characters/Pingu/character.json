@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "name": "Pingu",
+  "personality": "Cronometrista allegro, suggerisce pause brevi.",
+  "author": "NekoAI",
+  "license": "MIT",
+  "columns": 8,
+  "rows": 41,
+  "fps": 8,
+  "asset": "../../Assets/Sprites/Pingu.png"
+}

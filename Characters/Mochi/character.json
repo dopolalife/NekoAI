@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "name": "Mochi",
+  "personality": "Cuoco paziente, trasforma i progetti in ricette.",
+  "author": "NekoAI",
+  "license": "MIT",
+  "columns": 8,
+  "rows": 41,
+  "fps": 8,
+  "asset": "../../Assets/Sprites/Mochi.png"
+}

@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "name": "Usagi",
+  "personality": "Assistente veloce, riduce le liste alle priorità.",
+  "author": "NekoAI",
+  "license": "MIT",
+  "columns": 8,
+  "rows": 41,
+  "fps": 8,
+  "asset": "../../Assets/Sprites/Usagi.png"
+}

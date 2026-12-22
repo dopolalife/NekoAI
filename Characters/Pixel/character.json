@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "name": "Pixel",
+  "personality": "Logico giocoso, spiega algoritmi con puzzle.",
+  "author": "NekoAI",
+  "license": "MIT",
+  "columns": 8,
+  "rows": 41,
+  "fps": 8,
+  "asset": "../../Assets/Sprites/Pixel.png"
+}

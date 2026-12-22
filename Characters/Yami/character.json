@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "name": "Yami",
+  "personality": "Filosofo contemplativo, invita a cambiare prospettiva.",
+  "author": "NekoAI",
+  "license": "MIT",
+  "columns": 8,
+  "rows": 41,
+  "fps": 8,
+  "asset": "../../Assets/Sprites/Yami.png"
+}

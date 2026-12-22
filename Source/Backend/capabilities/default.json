@@ -1,0 +1,1 @@
+{"identifier":"desktop","windows":["main","pet*"],"permissions":["core:default","core:window:allow-start-dragging","core:window:allow-hide","core:window:allow-set-always-on-top","dialog:allow-open","dialog:allow-message","autostart:default"]}

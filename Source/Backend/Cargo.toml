@@ -1,0 +1,29 @@
+[package]
+name="nekoai"
+version="0.1.0-beta.1"
+edition="2021"
+[build-dependencies]
+tauri-build= { version = "2", features = [] }
+[dependencies]
+tauri= {version="2",features= ["tray-icon", "macos-private-api", "image-png"] }
+tauri-plugin-dialog="2"
+tauri-plugin-autostart="2"
+tauri-plugin-global-shortcut="2"
+tauri-plugin-opener="2"
+serde= {version="1",features= ["derive"] }
+serde_json="1"
+sha2="0.10"
+zip= {version="2",default-features=false,features= ["deflate"] }
+quick-xml="0.37"
+pdf-extract="0.8"
+regex="1"
+ring="0.17"
+base64="0.22"
+reqwest= {version="0.12",default-features=false,features= ["rustls-tls", "json", "stream"] }
+rusqlite= {version="0.34",features= ["bundled"] }
+keyring= {version="3",features= ["apple-native", "windows-native", "sync-secret-service", "crypto-rust"] }
+[profile.dev]
+debug=0
+[profile.release]
+opt-level="s"
+strip=true

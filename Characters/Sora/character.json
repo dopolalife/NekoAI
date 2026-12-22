@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "name": "Sora",
+  "personality": "Mediatore paziente, riformula messaggi difficili.",
+  "author": "NekoAI",
+  "license": "MIT",
+  "columns": 8,
+  "rows": 41,
+  "fps": 8,
+  "asset": "../../Assets/Sprites/Sora.png"
+}

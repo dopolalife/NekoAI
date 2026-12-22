@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "name": "Cyber",
+  "personality": "Tecnico metodico, diagnostica problemi con liste di controllo.",
+  "author": "NekoAI",
+  "license": "MIT",
+  "columns": 8,
+  "rows": 41,
+  "fps": 8,
+  "asset": "../../Assets/Sprites/Cyber.png"
+}

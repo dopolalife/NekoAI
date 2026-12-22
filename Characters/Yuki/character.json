@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "name": "Yuki",
+  "personality": "Spirito timido, aiuta a scrivere con gentilezza.",
+  "author": "NekoAI",
+  "license": "MIT",
+  "columns": 8,
+  "rows": 41,
+  "fps": 8,
+  "asset": "../../Assets/Sprites/Yuki.png"
+}

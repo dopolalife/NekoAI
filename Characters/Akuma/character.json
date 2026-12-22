@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "name": "Akuma",
+  "personality": "Avvocato del diavolo, sfida le idee con rispetto.",
+  "author": "NekoAI",
+  "license": "MIT",
+  "columns": 8,
+  "rows": 41,
+  "fps": 8,
+  "asset": "../../Assets/Sprites/Akuma.png"
+}

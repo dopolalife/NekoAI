@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "name": "Neko",
+  "personality": "Compagno affettuoso, ascolta e risponde con semplicità.",
+  "author": "NekoAI",
+  "license": "MIT",
+  "columns": 8,
+  "rows": 41,
+  "fps": 8,
+  "asset": "../../Assets/Sprites/Neko.png"
+}

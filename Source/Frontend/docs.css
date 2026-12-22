@@ -1,0 +1,17 @@
+.neko-docs{display:flex;flex-direction:column;gap:12px;color:var(--text);font-size:14px;min-width:0}
+.neko-docs .nd-drop,.neko-docs article{display:flex;flex-direction:column;align-items:stretch;gap:10px;border:1px solid var(--line);border-radius:18px;padding:17px;background:var(--panel);overflow-wrap:anywhere}
+.neko-docs .nd-drop{align-items:center;text-align:center;padding:24px 12px;border:1px dashed var(--accent);background:color-mix(in srgb,var(--accent) 6%,var(--panel))}
+.neko-docs .nd-drop>svg{color:var(--accent)}
+.neko-docs .nd-drop strong{font-size:17px}
+.neko-docs label,.nd-fields,.nd-bar,.nd-actions,.neko-docs button{display:flex;align-items:center;gap:8px}
+.neko-docs button,.neko-docs summary{cursor:pointer}
+.neko-docs button:disabled{opacity:.55;cursor:default}
+.neko-docs .nd-bar,.neko-docs .nd-actions{flex-wrap:wrap;justify-content:space-between;margin-top:8px}
+.neko-docs small,.nd-drop span,.nd-drop label,.neko-docs summary{font-size:13px;color:var(--muted);line-height:1.55}
+.neko-docs input[type=checkbox]{width:16px;height:16px;flex-shrink:0;accent-color:var(--accent)}
+.neko-docs input:not([type=checkbox]){background:var(--panel);color:var(--text);padding:10px;border-radius:10px;border:1px solid var(--line);min-width:0;flex:1}
+.neko-docs .nd-fields input:last-child{flex:2}
+.neko-docs .nd-bar label{flex:1;min-width:150px}
+.neko-docs pre{white-space:pre-wrap;max-height:210px;overflow:auto;line-height:1.5;font:inherit}
+.neko-docs .nd-errors{overflow-wrap:anywhere;color:var(--text)}
+.neko-docs [role=status]:empty{display:none}
