@@ -34,3 +34,12 @@ Il sito previsto restituisceva HTTP 404 nel controllo del 27 dicembre 2026. Aggi
 Prima di pubblicare, aggiornare la frase sulla disponibilità ai soli pacchetti effettivamente verificati. Non affermare che le voci siano registrazioni originali: usiamo voci locali con profili ed effetti personalizzati. Non promettere il controllo autonomo di tutto il computer, ascolto continuo o animazioni generative.
 
 Per i nuovi contenuti usare ritmo calmo, una sola promessa per schermata, testi leggibili e l’avatar Neko. Musica soltanto con licenza e attribuzioni applicabili, oppure un originale autorizzato. Il trailer incluso nel sito è senza audio.
+
+
+## Aggiornamento verificato del 27 dicembre 2026
+
+Il sito ora è online e verificato: https://dopolalife.github.io/NekoAI/. La beta mobile web è accessibile su https://dopolalife.github.io/NekoAI/mobile/ e supporta installazione dalla Home del browser. I precedenti riferimenti HTTP 404 descrivono il controllo storico prima del lancio.
+
+Instagram @urnekoapp collegato a Upload-Post nel profilo default. Reel di annuncio del sito pubblicato: https://www.instagram.com/reel/DhdKhLJBqsm/. Reel della beta mobile programmato e verificato per **28 dicembre 2026, 00:30 Europe/Rome** (27 dicembre 23:30 UTC), job 66bfbda4c6fa4280b6fa3b2883bef504. Questo è un post futuro, non un Reel già pubblicato. Titolo, caption, video e fuso orario controllati tramite il servizio. La musica è l’originale già presente nel progetto; il servizio ha adattato l’audio del Reel del sito al formato supportato.
+
+TikTok non è stato programmato: la pubblicazione TikTok è esclusa dal piano gratuito di Upload-Post. Nessun piano a pagamento attivato. I video sono disponibili anche come asset della release GitHub e nella cartella Social della consegna. È possibile usare TikTok Studio manualmente, con le caption fornite. Nessun credito Barboni Dennis nei video o nelle caption.

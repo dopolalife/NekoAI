@@ -52,3 +52,8 @@ Beta mobile web verificata anche dall’URL pubblico, con riapertura offline. La
 Creati due video originali da 20 secondi, 1080 × 1920, H.264/AAC, con registrazioni reali del sito e della beta mobile pubblici e musica originale già presente nel progetto. Controllati quattro fotogrammi per video e decodifica completa di 600 fotogrammi ciascuno. Nessun credito personale nei video o nelle caption. Materiali in outputs/NekoAI-Social/Launch-2026-12-27 della cartella di lavoro.
 
 Collegata l’integrazione Upload-Post. Profilo default con Instagram @urnekoapp verificato; TikTok non collegato e pubblicazione TikTok esclusa dal piano gratuito del servizio. Nessun abbonamento attivato. Dennis ha richiesto il Reel mobile per il 28 dicembre alle 00:30 Europe/Rome. Programmazione da confermare tramite risposta del servizio; non dichiarata come eseguita finché non restituisce un job verificabile.
+
+
+## Conferma social
+
+Instagram @urnekoapp verificato tramite Upload-Post: Reel sito pubblicato https://www.instagram.com/reel/DhdKhLJBqsm/. Reel mobile programmato per 28 dicembre 2026 alle 00:30 Europe/Rome e ricontrollato tramite get_scheduled_post: job 66bfbda4c6fa4280b6fa3b2883bef504, data UTC 27 dicembre 23:30. Non è ancora una pubblicazione avvenuta. TikTok non programmato: piano gratuito del connettore privo della pubblicazione TikTok; nessun acquisto effettuato.

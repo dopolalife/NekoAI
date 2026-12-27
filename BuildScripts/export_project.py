@@ -1,0 +1,47 @@
+"""Export committed, distributable source plus the verified local Mac beta.
+
+No node_modules, credentials, user databases or development caches are copied.
+"""
+from pathlib import Path
+import subprocess,tarfile,shutil,os,stat,plistlib,json
+root=Path(__file__).resolve().parents[1]
+workspace=root.parents[1]
+output=workspace/'outputs/NekoAI'
+output.mkdir(parents=True,exist_ok=True)
+archive=workspace/'work/source-export.tar'
+subprocess.run(['git','-C',str(root),'archive','--format=tar','--output',str(archive),'HEAD'],check=True)
+with tarfile.open(archive) as source:
+ for member in source.getmembers():
+  path=Path(member.name)
+  if path.is_absolute() or '..' in path.parts:raise ValueError('Unsafe source path')
+  if member.issym():
+   target=(output/path.parent/member.linkname).resolve()
+   if output.resolve() not in target.parents:raise ValueError('External source symlink')
+ source.extractall(output)
+# The offline website carries its generated catalog and the installable mobile build.
+shutil.copytree(root/'Website',output/'Website',dirs_exist_ok=True,ignore=shutil.ignore_patterns('__pycache__','captures'))
+mac=output/'Applications/macOS/NekoAI.app'
+mac.parent.mkdir(parents=True,exist_ok=True)
+if mac.exists():shutil.rmtree(mac)
+subprocess.run(['ditto',str(workspace/'work/release-beta2/NekoAI.app'),str(mac)],check=True)
+installer=output/'Installers/macOS';installer.mkdir(parents=True,exist_ok=True)
+shutil.copy2(workspace/'work/NekoAI_0.1.0-beta.2_universal.dmg',installer/'NekoAI_0.1.0-beta.2_universal.dmg')
+shutil.copy2(workspace/'work/SHA256SUMS.txt',installer/'SHA256SUMS.txt')
+for system in ('Windows','Linux'):
+ for folder in ('Applications','Installers'):
+  target=output/folder/system;target.mkdir(parents=True,exist_ok=True)
+  (target/'README.md').write_text('Nessun pacchetto per questo sistema è stato verificato per questa consegna.\nLe build native sono predisposte in GitHub Actions. Non è incluso un installer vuoto.\n')
+social=output/'Social/Launch-2026-12-27';social.mkdir(parents=True,exist_ok=True)
+source=workspace/'outputs/NekoAI-Social/Launch-2026-12-27'
+for p in source.iterdir():
+ if p.is_file() and not p.name.endswith('-raw.webm'):shutil.copy2(p,social/p.name)
+(social/'Audio').mkdir(exist_ok=True)
+shutil.copy2(workspace/'outputs/NekoAI-Social/Branding-v2/Video/NekoIA-Musica-originale.wav',social/'Audio/NekoIA-Musica-originale.wav')
+with (output/'Sito ufficiale.webloc').open('wb') as f:plistlib.dump({'URL':'https://dopolalife.github.io/NekoAI/'},f)
+launch=output/'Avvia NekoAI (Mac).app'
+if not launch.exists():launch.symlink_to('Applications/macOS/NekoAI.app',target_is_directory=True)
+# Check the actual installer, native signature and the expected source entry points.
+for p in ('START_HERE.md','LICENSE','Source/Frontend/main.tsx','Source/Backend/Cargo.toml','Source/Mobile/package.json','Website/index.html','Website/data.js','Website/mobile/index.html'):
+ assert (output/p).is_file(),p
+subprocess.run(['codesign','--verify','--deep','--strict',str(mac)],check=True)
+print('Export ready:',output)

@@ -15,3 +15,7 @@ Windows 10/11 x64 richiede WebView2. Usa EXE oppure MSI. Lo ZIP portatile si est
 Disattiva l’avvio automatico e chiudi l’app. Su Mac sposta la sola applicazione nel Cestino. Su Windows usa App installate. Su Linux usa il gestore pacchetti o rimuovi il file AppImage. I dati utente restano separati. Esporta prima i dati desiderati e valuta le copie dei documenti ancora da annullare. Per cancellare le conversazioni usa Impostazioni. Per rimuovere una chiave seleziona il provider e usa Rimuovi chiave. Vedi Documentation/PRIVACY.md.
 
 La copia del sito è in Website/index.html. Per i download locali conserva accanto a Website la cartella Installers. La copia pubblica usa GitHub Releases.
+
+## Sito e telefono
+
+Sito ufficiale: https://dopolalife.github.io/NekoAI/. Beta mobile web: https://dopolalife.github.io/NekoAI/mobile/. Aggiungila alla schermata Home dal browser del telefono. Le versioni native Android/iOS non sono ancora una release sugli store. Nella cartella Social trovi i nuovi video e la registrazione della programmazione Instagram.
