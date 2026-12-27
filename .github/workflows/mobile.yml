@@ -63,3 +63,4 @@ jobs:
             Source/Mobile/android/app/build/outputs/apk/debug/app-debug.apk
             android-smoke.png
             android-window.xml
+            android-test-report.json

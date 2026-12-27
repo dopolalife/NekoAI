@@ -6,7 +6,8 @@ from pathlib import Path
 import subprocess,tarfile,shutil,os,stat,plistlib,json
 root=Path(__file__).resolve().parents[1]
 workspace=root.parents[1]
-output=workspace/'outputs/NekoAI'
+output=workspace/'outputs/NekoAI-Consegna/NekoAI'
+assert not output.is_symlink(), 'Export path must be a physical directory'
 output.mkdir(parents=True,exist_ok=True)
 archive=workspace/'work/source-export.tar'
 subprocess.run(['git','-C',str(root),'archive','--format=tar','--output',str(archive),'HEAD'],check=True)

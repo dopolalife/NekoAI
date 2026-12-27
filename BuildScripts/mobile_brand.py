@@ -13,7 +13,7 @@ if android.exists():
  (android/'drawable/splash.xml').write_text('''<?xml version="1.0" encoding="utf-8"?><layer-list xmlns:android="http://schemas.android.com/apk/res/android"><item><shape><solid android:color="#14101E"/></shape></item><item android:gravity="center" android:width="120dp" android:height="120dp" android:drawable="@mipmap/ic_launcher"/></layer-list>''')
  p=android/'values/styles.xml';p.write_text(p.read_text().replace('<item name="android:background">@drawable/splash</item>','<item name="windowSplashScreenBackground">#14101E</item>\n        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>\n        <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>'))
  p=root/'Source/Mobile/android/app/src/main/AndroidManifest.xml';p.write_text(p.read_text().replace('android:allowBackup="true"','android:allowBackup="false" android:usesCleartextTraffic="false"'))
- p=root/'Source/Mobile/android/app/build.gradle';p.write_text(p.read_text().replace('versionName "1.0"','versionName "0.1.0-beta.1"'))
+ p=root/'Source/Mobile/android/app/build.gradle';p.write_text(p.read_text().replace('versionName "1.0"','versionName "0.1.0-beta.2"'))
  for p in (root/'Source/Mobile/android').rglob('*.gradle'):
   if any(x in p.parts for x in ('build','node_modules','.gradle')):continue
   p.write_text('\n'.join(line.rstrip() for line in p.read_text().splitlines()).rstrip()+'\n')

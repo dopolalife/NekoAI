@@ -1,4 +1,4 @@
-# NekoAI Mobile · 0.1.0-beta.1
+# NekoAI Mobile · 0.1.0-beta.2
 
 Compagno per telefono sviluppato con React, TypeScript e Capacitor 8.7.2. Il desktop resta Tauri 2. Questa beta mobile comprende 25 compagni originali con selezione singola, battute al tocco, timer focus, note cifrate e chat temporanea con endpoint HTTPS compatibile OpenAI.
 

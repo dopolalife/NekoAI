@@ -57,3 +57,12 @@ Collegata l’integrazione Upload-Post. Profilo default con Instagram @urnekoapp
 ## Conferma social
 
 Instagram @urnekoapp verificato tramite Upload-Post: Reel sito pubblicato https://www.instagram.com/reel/DhdKhLJBqsm/. Reel mobile programmato per 28 dicembre 2026 alle 00:30 Europe/Rome e ricontrollato tramite get_scheduled_post: job 66bfbda4c6fa4280b6fa3b2883bef504, data UTC 27 dicembre 23:30. Non è ancora una pubblicazione avvenuta. TikTok non programmato: piano gratuito del connettore privo della pubblicazione TikTok; nessun acquisto effettuato.
+
+
+## Aggiornamento richiesto Android e iPhone virtuale
+
+La prima build Android con SDK 36 ha superato compilazione, installazione e apertura della schermata compagno su emulatore Android; APK di sviluppo scaricato con screenshot e albero UI. Aggiornata la versione Android alla 0.1.0-beta.2 e il versionCode a 2; nuova verifica prevista prima di consegnare l’APK aggiornato. L’APK usa firma di sviluppo e non un certificato stabile di produzione. La revisione automatica ha respinto la creazione e il trasferimento di una chiave permanente a GitHub per mancanza di autorizzazione specifica; nessuna chiave permanente è stata creata o esportata.
+
+Il Reel mobile già programmato è stato aggiornato in posizione con la dicitura Bozza di APP, mantenendo job e orario. TikTok ancora non programmato.
+
+Richiesto un iPhone virtuale sul Mac. Xcode non è installato e simctl non è disponibile. Aperta la pagina ufficiale App Store; Dennis sta installando Xcode. Rimosse soltanto cache Rust rigenerabili dopo aver verificato copie identiche dell’app Mac; spazio disponibile passato da circa 10 a 14,5 GiB. Servono anche il runtime iOS e spazio adeguato. Predisposto avviatore per il Simulatore Apple, senza presentare una cornice web come iOS.
