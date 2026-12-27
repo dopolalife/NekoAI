@@ -5,15 +5,39 @@ let en=(prefs('lang')||navigator.language).startsWith('en'), index=0, only=false
 const t=(a,b)=>en?b:a, fav=new Set((prefs('fav')||'').split(',').filter(Boolean))
 const create=(tag,value='')=>{let el=document.createElement(tag);el.textContent=value;return el}
 function link(target,label,href){let a=create('a',label);a.href=href;target.append(a)}
-function draw(el,c,row=0){
+const spriteLoads=new Map(), spriteRequests=new WeakMap()
+function readySprite(url){
+ if(!spriteLoads.has(url)){
+  const image=new Image()
+  image.src=url
+  const loaded=image.decode().catch(error=>{spriteLoads.delete(url);throw error})
+  spriteLoads.set(url,loaded)
+ }
+ return spriteLoads.get(url)
+}
+async function draw(el,c,row=0){
+  const request=Symbol();spriteRequests.set(el,request)
   const card=el.parentElement?.closest('#grid')||el.tagName==='SPAN'
   const source=card?'Portraits/':row===0?'Idle/':''
-  el.style.backgroundImage='url(media/'+source+c.name+'.png)'
+  const url='media/'+source+c.name+'.png'
+  el.removeAttribute('aria-busy')
+  if(!card&&row!==0){
+   // Keep the lightweight idle pose visible until the full sheet is decoded.
+   el.setAttribute('aria-busy','true')
+   try{await readySprite(url)}catch{
+    if(spriteRequests.get(el)===request)el.removeAttribute('aria-busy')
+    return false
+   }
+   if(spriteRequests.get(el)!==request)return false
+   el.removeAttribute('aria-busy')
+  }
+  el.style.backgroundImage='url('+url+')'
   el.style.backgroundSize=card?'100% 100%':row===0?'2400% 100%':'2400% 4100%'
   el.style.setProperty('--period',row===0?'2s':row===4?'2.86s':[2,19,20].includes(row)?'.89s':[1,3,10,27,34].includes(row)?'1.07s':[6,22,23,26,29,37].includes(row)?'1.64s':'1.2s')
   if(card)el.style.animation='none'
   el.style.backgroundPositionY=(row*2.5)+'%'
   el.getAnimations?.().filter(a=>a.animationName==='sprite').forEach(a=>a.currentTime=0)
+  return true
 }
 function choose(delta){
  clearTimeout(timer)
@@ -24,7 +48,11 @@ function choose(delta){
 }
 $('#next').onclick=()=>choose(1)
 $('#prev').onclick=()=>choose(-1)
-$('#actor').onclick=()=>{clearTimeout(timer);draw($('#actor'),all[index],3);timer=setTimeout(()=>choose(0),1070)}
+$('#actor').onclick=async()=>{
+ clearTimeout(timer)
+ const companion=all[index]
+ if(await draw($('#actor'),companion,3))timer=setTimeout(()=>choose(0),1070)
+}
 window.attachPack=(name,body)=>{
  if(current?.name!==name)return
  const a=$('dialog a')
@@ -64,7 +92,8 @@ $('#search').oninput=$('#category').onchange=grid
 $('#favs').onclick=()=>{only=!only;$('#favs').setAttribute('aria-pressed',String(only));grid()}
 // Only link to files returned by the public GitHub Releases endpoint or a local build.
 const offline=location.protocol==='file:'
-const device=/iPhone|iPad|Android/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'':/Win/.test(navigator.platform)?'Windows':/Mac/.test(navigator.platform)?'macOS':/Linux/.test(navigator.platform)?'Linux':''
+const mobileDevice=/iPhone|iPad|Android/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
+const device=mobileDevice?'':/Win/.test(navigator.platform)?'Windows':/Mac/.test(navigator.platform)?'macOS':/Linux/.test(navigator.platform)?'Linux':''
 const platforms=['macOS','Windows','Linux'].sort((a,b)=>Number(b===device)-Number(a===device))
 let status=offline?'local':'loading'
 function files(r){
@@ -105,7 +134,7 @@ function downloads(){
  if(match){
   button(actions,t('Scarica per ','Download for ')+device,match.url,'primary',match)
  }else{
-  button(actions,t('Scegli il download','Choose download'),'#downloads')
+  button(actions,mobileDevice?t('Download desktop','Desktop downloads'):t('Scegli il download','Choose download'),'#downloads')
  }
  actions.firstElementChild.insertAdjacentHTML('afterbegin','<svg><use href="#down"/></svg>')
  button(actions,'GitHub',repo,'ghost')
@@ -153,6 +182,7 @@ function translate(){
  document.documentElement.lang=en?'en':'it';$('#lang').textContent=en?'IT':'EN'
  document.title=t('NekoAI • Download per macOS, Windows e Linux','NekoAI • Download for macOS, Windows and Linux')
  document.querySelectorAll('[data-en]').forEach(e=>{e.dataset.it??=e.innerHTML;e.innerHTML=t(e.dataset.it,e.dataset.en)})
+ document.querySelectorAll('[data-en-alt]').forEach(e=>{e.dataset.itAlt??=e.alt;e.alt=t(e.dataset.itAlt,e.dataset.enAlt)})
  $('#search').placeholder=t('Cerca per nome','Search by name')
  const cat=$('#category'),old=cat.value
  cat.replaceChildren(new Option(t('Tutte le categorie','All categories'),''))
@@ -166,6 +196,7 @@ function translate(){
  }
  faq(t('Come installo NekoAI?','How do I install it?'),t('Verifica la provenienza del pacchetto e confronta la sua impronta SHA-256 con quella pubblicata. Su Mac apri il DMG e trascina NekoAI in Applicazioni. Su Windows avvia il file MSI o EXE. Su Linux usa il gestore pacchetti per il DEB. La beta può essere priva di firma certificata. Se il sistema blocca il file, non disattivare le protezioni.','Check the source and compare the SHA-256 checksum with the published one. On Mac open the DMG and drag NekoAI to Applications. On Windows run the MSI or EXE. On Linux open the DEB with your package manager. Beta builds may lack a trusted signature. Keep system protections enabled if blocked.'))
  link(faq(t('L’AI funziona offline?','Does AI work offline?'),t('Installa Ollama e scarica un modello locale adatto al tuo computer. Selezionalo in NekoAI. Dopo il download la chat locale può funzionare offline. I servizi esterni richiedono internet e possono avere costi.','Install Ollama and download a local model that fits your hardware. Select it in NekoAI. Local chat can then work offline. External services require internet and may cost money.')),'Ollama ↗','https://ollama.com/download')
+ link(faq(t('Posso usarlo sul telefono?','Can I use it on my phone?'),t('Puoi aprire l’anteprima web sperimentale dal browser e aggiungerla alla schermata Home. Include personaggi, timer e note; la chat richiede un provider configurato. La bozza Android è in test e la versione iOS è in sviluppo. Non ci sono ancora app su Google Play o App Store. Su iPhone il personaggio rimane dentro NekoIA, senza sovrapporsi alle altre app.','You can open the experimental web preview in your browser and add it to your Home Screen. It includes companions, a timer and notes; chat needs a configured provider. The Android draft is being tested and the iOS app is in development. No Google Play or App Store release is available yet. On iPhone, the companion stays inside NekoIA.')),t('Scopri la versione mobile →','Explore mobile development →'),'#mobile')
  faq('Privacy',t('Il sito salva preferiti, lingua e tema nel browser. Non include pubblicità o strumenti di analisi. Online, il gestore del sito e GitHub per il controllo delle release ricevono dati tecnici come l’indirizzo IP.','The site keeps favorites, language and theme in your browser. No advertising or analytics. Online, the site host and GitHub for release checks receive technical information such as your IP address.'))
  faq('Changelog • 0.1.0-beta.2',t('Interfaccia rinnovata, nuovo logo Neko, stato reale del modello locale e modifica dei messaggi in chat. Restano 25 compagni originali, selezione singola, timer e documenti.','Refreshed interface, new Neko icon, real local model status and chat message editing. Includes 25 original companions, single selection, timer and documents.'))
  faq('Roadmap',t('Prossime verifiche previste su Windows e Linux. Obiettivi successivi includono pacchetti firmati e contenuti della community con moderazione.','Windows and Linux validation is planned. Later goals include signed packages and moderated community content.'))

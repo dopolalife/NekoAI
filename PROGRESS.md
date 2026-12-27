@@ -72,3 +72,19 @@ Richiesto un iPhone virtuale sul Mac. Xcode non è installato e simctl non è di
 Su richiesta di Dennis, sostituite le sigle IG/TK con icone SVG personalizzate Instagram e TikTok, coordinate con le schede e collegate ai profili reali. La CTA mobile ora dice Anteprima in sviluppo; avviso esplicito di bozza, test ancora necessari e assenza di release sugli store. Roadmap mobile aggiornata. Controlli del sito su quattro larghezze superati.
 
 La bozza Android 0.1.0-beta.2 ha superato compilazione, installazione e apertura su emulatore; ricevuta con versione e SHA-256 scaricata. Non è una release di produzione e usa la firma di sviluppo. Nessuna chiave permanente è stata creata o trasferita. Xcode installato e primo avvio completato; runtime iOS ancora da installare prima di poter dichiarare pronto l’iPhone virtuale.
+
+## Rifinitura sito e primo ambiente iOS
+
+Salvata una nuova sezione mobile con schermata reale dell’anteprima web, stati distinti per browser, bozza Android e iPhone in sviluppo. Test locali superati su 360/390/768/1440 px, lingua, temi, galleria e pacchetto Yuki; il test con caricamento ritardato verifica che il personaggio resti visibile e che una richiesta precedente non sostituisca la selezione corrente. Queste ulteriori modifiche non sono ancora pubblicate.
+
+Dennis ha chiesto di dare priorità a Xcode. Runtime iOS 27.3 scaricato e installato. Adattato l’avviatore al nuovo Device Hub di Xcode 27, dopo aver verificato la documentazione Apple: il vecchio percorso Simulator.app non esiste in questa versione. Creato il dispositivo NekoIA iPhone; primo avvio e migrazione completati. Dipendenze Swift di Capacitor 8.7.2 risolte e progetto sincronizzato. Compilazione nativa per il simulatore in corso; nessuna installazione su telefono fisico dichiarata. Richiesta anche interazione vocale, aggiunta alla roadmap con consenso al microfono e trascrizione locale come priorità.
+
+## Beta iOS installata e bozza Reel registrata
+
+Compilazione Debug iOS riuscita. App 0.1.0, build 2 installata e avviata nel Simulatore ufficiale; verificata la schermata iniziale reale con Neko. Le prime catture mostravano una schermata vuota durante il caricamento; successivamente la UI è comparsa, senza modifiche che simulino l’app. Rimane da ottimizzare l’attesa del primo avvio. Avviatore aggiornato per Device Hub e per aprire la build nativa inclusa quando disponibile.
+
+Su richiesta di Dennis, registrata una nuova bozza Reel della vera app iOS: 18 secondi verticali, musica originale del progetto, dicitura App iOS / Bozza. Controllati 540 fotogrammi decodificati e quattro fotogrammi del montaggio; campioni della mascotte confermano il movimento. Nessun credito personale nei materiali del Reel. È una bozza distinta dal video mobile web programmato in precedenza; nessun nuovo invio ai social.
+
+Per avere la beta sugli iPhone reali tramite TestFlight manca la configurazione Apple Developer/App Store Connect e la firma autorizzata. Nessun abbonamento acquistato né IPA presentata come installabile. Interazione vocale in roadmap; il microfono non è stato attivato o collaudato.
+
+Completata anche la build Release del Simulatore, installata tramite avviatore e verificata visivamente. L’avviatore ora include la build iOS ottimizzata e può reinstallarla e aprirla senza terminale su questo Mac con Xcode e runtime disponibili. Restano da collaudare i telefoni fisici e l’invio TestFlight.

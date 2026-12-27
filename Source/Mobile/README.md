@@ -2,7 +2,7 @@
 
 Compagno per telefono sviluppato con React, TypeScript e Capacitor 8.7.2. Il desktop resta Tauri 2. Questa beta mobile comprende 25 compagni originali con selezione singola, battute al tocco, timer focus, note cifrate e chat temporanea con endpoint HTTPS compatibile OpenAI.
 
-La prima distribuzione è una **web app installabile dalla schermata Home**, tramite il sito ufficiale. I progetti Android e iOS sono inclusi, ma non costituiscono una release App Store o Google Play. Il collaudo eseguito localmente riguarda Chromium mobile, non telefoni fisici o Safari iOS. Non promettiamo personaggi sovrapposti alle altre app su iPhone.
+La prima distribuzione è una **web app installabile dalla schermata Home**, tramite il sito ufficiale. I progetti Android e iOS sono inclusi, ma non costituiscono una release App Store o Google Play. Il collaudo comprende Chromium mobile, installazione e avvio su emulatore Android e compilazione/installazione della beta iOS nel Simulatore Apple. La schermata iniziale iOS è stata acquisita e verificata; non sono test su telefoni fisici. Non promettiamo personaggi sovrapposti alle altre app su iPhone.
 
 ## Avvio dal telefono
 
@@ -30,6 +30,6 @@ CAP_TELEMETRY_DISABLED=1 npx cap sync
 
 Android: aprire `android` con Android Studio oppure eseguire il wrapper Gradle con Java 21 e Android SDK 36. Il workflow Mobile beta checks compila un APK di sviluppo e ne prova installazione e avvio su emulatore Android. L’APK di sviluppo non è firmato con una chiave stabile di distribuzione e non viene pubblicato come versione ufficiale: prima di un rilascio nativo servono chiave privata custodita, test su telefono, verifica dei permessi e istruzioni di aggiornamento.
 
-iOS: aprire `ios/App/App.xcodeproj` con Xcode completo, scegliere un team e un dispositivo o simulatore. Xcode completo e certificati Apple non sono presenti nell’ambiente locale usato. I progetti generati sono stati personalizzati con icone e schermata di avvio Neko. Nessun account o servizio a pagamento attivato.
+iOS: aprire `ios/App/App.xcodeproj` con Xcode completo, scegliere un simulatore; per un telefono fisico configurare anche il team di firma. Xcode completo e runtime iOS 27.3 sono stati installati e la build Debug del simulatore ha superato compilazione, installazione e verifica visiva della schermata iniziale. Non sono presenti certificati di produzione Apple. Per il simulatore non è necessario selezionare un team a pagamento; per telefoni fisici valgono i requisiti di firma Apple. I progetti generati sono stati personalizzati con icone e schermata di avvio Neko. Nessun account o servizio a pagamento attivato.
 
 Test browser: `Tests/mobile.py` dalla radice del progetto, con Playwright e Chromium installati. La risposta chat del test è controllata; non rappresenta una prova con chiavi reali.

@@ -1,6 +1,6 @@
 """Apply original Neko icons and launch screens to generated Capacitor projects."""
 from pathlib import Path
-import shutil,json,subprocess
+import shutil,json,subprocess,re
 root=Path(__file__).resolve().parents[1]
 android=root/'Source/Mobile/android/app/src/main/res'
 if android.exists():
@@ -19,6 +19,11 @@ if android.exists():
   p.write_text('\n'.join(line.rstrip() for line in p.read_text().splitlines()).rstrip()+'\n')
 ios=root/'Source/Mobile/ios/App/App/Assets.xcassets'
 if ios.exists():
+ version=json.loads((root/'Source/Mobile/package.json').read_text())['version'].split('-')[0]
+ project=root/'Source/Mobile/ios/App/App.xcodeproj/project.pbxproj'
+ settings=re.sub(r'MARKETING_VERSION = [^;]+;',f'MARKETING_VERSION = {version};',project.read_text())
+ settings=re.sub(r'CURRENT_PROJECT_VERSION = [^;]+;','CURRENT_PROJECT_VERSION = 2;',settings)
+ project.write_text(settings)
  for f in (ios/'Splash.imageset').glob('*.png'):f.unlink()
  shutil.copyfile(root/'Assets/Icons/icon.png',ios/'Splash.imageset/Neko.png')
  (ios/'Splash.imageset/Contents.json').write_text(json.dumps({'images':[{'filename':'Neko.png','idiom':'universal'}],'info':{'version':1,'author':'xcode'}}))

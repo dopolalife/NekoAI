@@ -11,6 +11,7 @@
 <meta property="og:image" content="media/banner.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="media/icon.png">
+<link rel="preload" as="image" href="media/Idle/Neko.png" fetchpriority="high">
 <link href="style.css" rel="stylesheet">
 <link href="polish.css" rel="stylesheet">
 <script defer src="data.js"></script><script defer src="site.js"></script>
@@ -65,6 +66,7 @@
 <h2 data-en="A new companion.<br>In a few clicks.">Un nuovo compagno.<br>In pochi clic.</h2>
 <p data-en="Choose your operating system and check the available packages. The Mac beta includes Apple Silicon and Intel in one app.">Scegli il tuo sistema operativo e controlla i pacchetti disponibili. La beta Mac include Apple Silicon e Intel in una sola app.</p>
 <div id="versions" aria-live="polite"></div>
+<p class="mobile-jump"><span data-en="Looking for NekoIA on your phone?">Cerchi NekoIA sul telefono?</span> <a class="textlink" href="#mobile" data-en="Explore mobile development →">Scopri lo sviluppo mobile →</a></p>
 <p class="notice" data-en="Beta packages may lack a trusted signature. If installation is blocked, keep system protections enabled. Local chat requires Ollama and a separate model download.">I pacchetti beta possono essere privi di firma riconosciuta. Se l’installazione viene bloccata, mantieni attive le protezioni di sistema. Per la chat locale servono Ollama e un modello da scaricare a parte.</p>
 </section>
 <section class="wrap" id="getting-started">
@@ -100,7 +102,23 @@
 <section class="wrap" id="faq">
 <div><small>FAQ</small><h2 data-en="Frequently asked questions">Domande frequenti</h2></div><div id="questions"></div>
 </section>
-<section class="wrap" id="mobile"><div class="section-heading"><small data-en="MOBILE · WORK IN PROGRESS">MOBILE · IN SVILUPPO</small><h2 data-en="NekoIA on your phone.<br>We’re building it.">NekoIA sul telefono.<br>Ci stiamo lavorando.</h2><p data-en="The mobile app is an early work in progress. We are refining the interface, animations and features, with more testing ahead on Android and iPhone.">La versione mobile è ancora una bozza. Stiamo migliorando interfaccia, animazioni e funzionalità: restano da completare diversi test su Android e iPhone.</p><div class="development-state"><i></i><span data-en="Technical preview · Not a finished app">Anteprima tecnica · App ancora in lavorazione</span></div><div class="actions"><a class="primary" href="./mobile/" data-en="Preview in development →">Anteprima in sviluppo →</a><a class="textlink" href="https://github.com/dopolalife/NekoAI/blob/main/ROADMAP.md" data-en="Follow development ↗">Segui lo sviluppo ↗</a></div><p class="notice" data-en="Experimental preview: features and design may change. Not available on the App Store or Google Play. Online chat requires a compatible provider and may have API costs.">Anteprima sperimentale: funzioni e grafica possono cambiare. Non disponibile su App Store o Google Play. La chat online richiede un provider compatibile e può avere costi API.</p></div></section>
+<section class="wrap" id="mobile">
+<div class="mobile-copy">
+<div class="section-heading"><small data-en="MOBILE · WORK IN PROGRESS">MOBILE · IN SVILUPPO</small>
+<h2 data-en="NekoIA on your phone.<br>We’re building it.">NekoIA sul telefono.<br>Ci stiamo lavorando.</h2>
+<p data-en="A little companion to take with you. The mobile app is an early work in progress: we’re refining the interface, animations and everyday tools.">Un piccolo compagno da portare con te. La versione mobile è ancora una bozza: stiamo curando interfaccia, animazioni e strumenti per la tua giornata.</p>
+</div>
+<div class="development-state"><i></i><span data-en="Technical preview · Not a finished app">Anteprima tecnica · App ancora in lavorazione</span></div>
+<ul class="mobile-stages">
+<li><span class="stage-number" aria-hidden="true">01</span><div><h3 data-en="In your browser">Nel browser</h3><p data-en="An experimental web preview you can already explore.">Un’anteprima web sperimentale da esplorare già ora.</p></div><span class="stage-tag web-tag" data-en="Preview">Anteprima</span></li>
+<li><span class="stage-number" aria-hidden="true">02</span><div><h3>Android</h3><p data-en="Native draft, tested on an emulator. More device testing ahead.">Bozza nativa provata su emulatore. Da testare su altri dispositivi.</p></div><span class="stage-tag" data-en="In testing">In test</span></li>
+<li><span class="stage-number" aria-hidden="true">03</span><div><h3>iPhone</h3><p data-en="Native app in development. No App Store release yet.">App nativa in sviluppo. Nessuna release su App Store.</p></div><span class="stage-tag" data-en="In progress">In sviluppo</span></li>
+</ul>
+<div class="actions"><a class="primary" href="./mobile/" data-en="Explore the web preview →">Esplora l’anteprima web →</a><a class="textlink" href="https://github.com/dopolalife/NekoAI/blob/main/ROADMAP.md" data-en="Follow development ↗">Segui lo sviluppo ↗</a></div>
+<p class="notice" data-en="Experimental preview: features and design may change. Not available on the App Store or Google Play. Online chat requires a compatible provider and may have API costs.">Anteprima sperimentale: funzioni e grafica possono cambiare. Non disponibile su App Store o Google Play. La chat online richiede un provider compatibile e può avere costi API.</p>
+</div>
+<figure class="mobile-preview"><div class="preview-device"><img src="media/mobile-preview.png" width="390" height="844" loading="lazy" decoding="async" alt="Schermata dell’anteprima web NekoIA: il personaggio Neko nel giardino e la selezione dei compagni." data-en-alt="NekoIA web preview showing Neko in the garden and the companion collection."></div><figcaption><span class="preview-dot" aria-hidden="true"></span><span data-en="Actual web preview · Design in progress">Anteprima web reale · Design in evoluzione</span></figcaption></figure>
+</section>
 <section class="wrap" id="community"><div class="section-heading"><small data-en="Behind the scenes">Dietro le quinte</small><h2 data-en="Follow the world<br>of NekoIA.">Segui il mondo<br>di NekoIA.</h2><p data-en="Characters, previews and updates from the NekoAI project. Meet us as @urnekoapp on Instagram and TikTok.">Personaggi, anteprime e aggiornamenti del progetto NekoAI. Ci trovi come @urnekoapp su Instagram e TikTok.</p></div><div class="social-cards">
 <a href="https://www.instagram.com/urnekoapp/" target="_blank" rel="noopener noreferrer"><span class="social-mark instagram-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="5.5" y="5.5" width="21" height="21" rx="6.5"/><circle cx="16" cy="16" r="5"/><circle class="camera-dot" cx="23" cy="9.5" r="1.35"/></svg></span><div><h3>Instagram</h3><p data-en="Artwork, carousels and new companions.">Illustrazioni, caroselli e nuovi compagni.</p><strong>@urnekoapp ↗</strong></div></a>
 <a href="https://www.tiktok.com/@urnekoapp" target="_blank" rel="noopener noreferrer"><span class="social-mark tiktok-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path class="note-cyan" d="M18 5v15.3a5.8 5.8 0 1 1-5-5.7v4a2 2 0 1 0 1.2 1.8V5Z"/><path class="note-pink" d="M21 5c.4 4 2.8 6.4 6 6.7v4.1a12 12 0 0 1-6-2V21a5.8 5.8 0 1 1-5-5.8v4a2 2 0 1 0 1.2 1.8V5Z"/><path class="note-white" d="M19.4 4c.4 4 2.6 6.2 5.8 6.6v3.7a11 11 0 0 1-5.8-2V20a5.6 5.6 0 1 1-5-5.5v3.7a2 2 0 1 0 1.3 1.8V4Z"/></svg></span><div><h3>TikTok</h3><p data-en="Animations and little moments on your desktop.">Animazioni e piccoli momenti sul desktop.</p><strong>@urnekoapp ↗</strong></div></a>

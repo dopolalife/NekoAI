@@ -24,3 +24,6 @@ Website/captures/
 
 *.jks
 *.keystore
+**/xcuserdata/
+*.xcuserstate
+Source/Mobile/ios/DerivedData/

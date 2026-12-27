@@ -12,3 +12,7 @@
 - Configurare il Simulatore iPhone con Xcode e verificare il progetto iOS.
 - Migliorare salvataggio, backup delle note e connessioni AI.
 - Mantenere l’anteprima tecnica esplicitamente distinta da un’app pronta per gli store.
+
+## Conversazioni vocali
+
+Aggiungere un pulsante microfono con avvio e arresto espliciti. Dare priorità alla trascrizione locale sul desktop; eventuali servizi remoti richiedono consenso prima dell’invio dell’audio. Mostrare il testo riconosciuto prima di inviarlo alla chat e consentire la correzione. La sintesi delle risposte usa una voce selezionabile. Nessun ascolto continuo o promessa di riconoscimento offline se il dispositivo non lo supporta. Funzione da implementare e verificare, non ancora inclusa nella beta.
