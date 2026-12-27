@@ -1,6 +1,6 @@
 # NekoAI Mobile · 0.1.0-beta.1
 
-Compagno per telefono sviluppato con React, TypeScript e Capacitor 9. Il desktop resta Tauri 2. Questa beta mobile comprende 25 compagni originali con selezione singola, battute al tocco, timer focus, note cifrate e chat temporanea con endpoint HTTPS compatibile OpenAI.
+Compagno per telefono sviluppato con React, TypeScript e Capacitor 8.7.2. Il desktop resta Tauri 2. Questa beta mobile comprende 25 compagni originali con selezione singola, battute al tocco, timer focus, note cifrate e chat temporanea con endpoint HTTPS compatibile OpenAI.
 
 La prima distribuzione è una **web app installabile dalla schermata Home**, tramite il sito ufficiale. I progetti Android e iOS sono inclusi, ma non costituiscono una release App Store o Google Play. Il collaudo eseguito localmente riguarda Chromium mobile, non telefoni fisici o Safari iOS. Non promettiamo personaggi sovrapposti alle altre app su iPhone.
 
@@ -28,7 +28,7 @@ python3 prepare.py --finish
 CAP_TELEMETRY_DISABLED=1 npx cap sync
 ```
 
-Android: aprire `android` con Android Studio oppure eseguire il wrapper Gradle con Java 21 e Android SDK 37. Il workflow Mobile beta checks compila un APK di sviluppo e ne prova installazione e avvio su emulatore Android. L’APK di sviluppo non è firmato con una chiave stabile di distribuzione e non viene pubblicato come versione ufficiale: prima di un rilascio nativo servono chiave privata custodita, test su telefono, verifica dei permessi e istruzioni di aggiornamento.
+Android: aprire `android` con Android Studio oppure eseguire il wrapper Gradle con Java 21 e Android SDK 36. Il workflow Mobile beta checks compila un APK di sviluppo e ne prova installazione e avvio su emulatore Android. L’APK di sviluppo non è firmato con una chiave stabile di distribuzione e non viene pubblicato come versione ufficiale: prima di un rilascio nativo servono chiave privata custodita, test su telefono, verifica dei permessi e istruzioni di aggiornamento.
 
 iOS: aprire `ios/App/App.xcodeproj` con Xcode completo, scegliere un team e un dispositivo o simulatore. Xcode completo e certificati Apple non sono presenti nell’ambiente locale usato. I progetti generati sono stati personalizzati con icone e schermata di avvio Neko. Nessun account o servizio a pagamento attivato.
 

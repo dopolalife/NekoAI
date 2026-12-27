@@ -33,7 +33,7 @@ with sync_playwright() as pw,tempfile.TemporaryDirectory() as tmp:
  def labels(title,caption,step):p.evaluate('(v)=>{document.querySelector("h1").innerHTML=v[0];document.querySelector(".caption").textContent=v[1];document.querySelector(".step").textContent=v[2]}',[title,caption,step])
  labels('Un piccolo compagno.<br><em>Anche in tasca.</em>' if mobile else 'Il sito NekoAI<br><em>è online.</em>','La prima beta mobile prende vita.' if mobile else 'Una nuova casa per i tuoi compagni.','01 / 04')
  if mobile: frame.locator('nav button').nth(0).click()
- else:frame.locator('#actor').click()
+ else:frame.locator('#actor').evaluate("el=>{const img=new Image();img.src=getComputedStyle(el).backgroundImage.slice(5,-2);return img.decode()}")
  offset=time.monotonic()-started
  p.screenshot(path=str(out/('NekoIA-'+mode+'-cover.png')))
  p.wait_for_timeout(4400)
@@ -42,7 +42,7 @@ with sync_playwright() as pw,tempfile.TemporaryDirectory() as tmp:
   frame.locator('.pet-grid button').nth(1).click();frame.locator('nav button').nth(0).click()
  else:
   labels('25 compagni.<br><em>Una sola scelta.</em>','Esplora la galleria interattiva.','02 / 04')
-  frame.locator('#store').scroll_into_view_if_needed();frame.locator('#search').fill('Neko')
+  frame.locator('#store').evaluate("el=>window.scrollTo(0,el.getBoundingClientRect().top+window.scrollY-100)")
  p.wait_for_timeout(4500)
  if mobile:
   labels('Trova il tuo ritmo.<br><em>Una cosa alla volta.</em>','Focus, pause e note cifrate.','03 / 04')
@@ -56,7 +56,7 @@ with sync_playwright() as pw,tempfile.TemporaryDirectory() as tmp:
   frame.get_by_label('Azzera timer').click();frame.locator('nav button').nth(0).click();frame.locator('.pet-grid button').first.click();frame.locator('nav button').nth(0).click()
  else:
   labels('Un desktop<br><em>più tuo.</em>','Visita il sito ufficiale di NekoAI.','04 / 04')
-  frame.locator('#main').scroll_into_view_if_needed();frame.locator('#search').fill('')
+  frame.locator('body').evaluate("()=>window.scrollTo(0,0)")
  p.wait_for_timeout(6200)
  p.screenshot(path=str(out/('NekoIA-'+mode+'-end.png')))
  video=p.video

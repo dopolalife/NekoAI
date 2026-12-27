@@ -28,3 +28,5 @@ Superati compilazione TypeScript/Vite, 25 compagni con selezione singola, cinque
 ## Pubblicazione desktop e sito
 
 Release pubblica v0.1.0-beta.2 creata. DMG scaricato dall’URL pubblico e confrontato SHA-256 con l’originale: identici. GitHub Pages distribuito con esito success. Sito pubblico verificato HTTP 200 su 390 e 1440 px, 25 schede, Neko iniziale, URL effettivo della beta e download del pacchetto Neko confrontato byte per byte. Nessun errore JavaScript o HTTP del sito rilevato. Le piattaforme senza pacchetto verificato sono mostrate come non disponibili.
+
+Ripetuti i test mobile dopo l’allineamento a Capacitor 8.7.2: superati. Il template ufficiale usa Android SDK 36; le dipendenze installate hanno riportato zero vulnerabilità nell’audit npm della sessione. Questo non sostituisce il collaudo nativo o una revisione completa di sicurezza. La beta mobile pubblica è stata controllata HTTP 200, con 25 compagni, Neko iniziale e riavvio offline controllato dal service worker.

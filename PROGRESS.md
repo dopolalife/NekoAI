@@ -44,3 +44,11 @@ Beta mobile web completata e collaudata nel browser, con note cifrate, timer, 25
 
 
 Il sito e la beta mobile sono stati distribuiti con esito success. Il nome GitHub Nekoia appartiene a un account non collegato. Dopo aver valutato un’organizzazione dedicata NekoIA-App, Dennis ha scelto di mantenere l’indirizzo attuale: nessuna organizzazione creata, nessun link cambiato verso indirizzi non disponibili. La prima pipeline Android si è fermata nell’azione di installazione SDK per il pacchetto tools deprecato, prima della compilazione. Aggiornata l’azione ufficiale a v4 con platform-tools esplicito; nuova verifica da eseguire.
+
+## Distribuzione mobile e materiali video
+
+Beta mobile web verificata anche dall’URL pubblico, con riapertura offline. La build nativa iniziale richiedeva SDK 37 non disponibile sul runner. Allineati core, CLI e piattaforme a Capacitor 8.7.2, con SDK 36 e configurazione JSON; rigenerati progetti Android/iOS e ripetuti i test browser con esito positivo. npm install ha riportato zero vulnerabilità nelle dipendenze installate. Nessun APK dichiarato verificato prima dell’esito dell’emulatore.
+
+Creati due video originali da 20 secondi, 1080 × 1920, H.264/AAC, con registrazioni reali del sito e della beta mobile pubblici e musica originale già presente nel progetto. Controllati quattro fotogrammi per video e decodifica completa di 600 fotogrammi ciascuno. Nessun credito personale nei video o nelle caption. Materiali in outputs/NekoAI-Social/Launch-2026-12-27 della cartella di lavoro.
+
+Collegata l’integrazione Upload-Post. Profilo default con Instagram @urnekoapp verificato; TikTok non collegato e pubblicazione TikTok esclusa dal piano gratuito del servizio. Nessun abbonamento attivato. Dennis ha richiesto il Reel mobile per il 28 dicembre alle 00:30 Europe/Rome. Programmazione da confermare tramite risposta del servizio; non dichiarata come eseguita finché non restituisce un job verificabile.
