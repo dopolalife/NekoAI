@@ -21,3 +21,6 @@ Source/Mobile/android/build/
 Source/Mobile/android/local.properties
 Tests/captures/
 Website/captures/
+
+*.jks
+*.keystore

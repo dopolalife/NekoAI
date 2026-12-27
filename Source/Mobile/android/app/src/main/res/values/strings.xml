@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">NekoAI</string>
+    <string name="title_activity_main">NekoAI</string>
+    <string name="package_name">org.nekoai.mobile</string>
+    <string name="custom_url_scheme">org.nekoai.mobile</string>
+</resources>

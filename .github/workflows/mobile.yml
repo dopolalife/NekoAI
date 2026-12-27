@@ -1,0 +1,63 @@
+name: Mobile beta checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['Source/Mobile/**','.github/workflows/mobile.yml']
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CAP_TELEMETRY_DISABLED: '1'
+    defaults:
+      run:
+        working-directory: Source/Mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: Source/Mobile/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager 'platforms;android-37' 'build-tools;37.0.0'
+      - run: npm ci
+      - run: python3 prepare.py
+      - run: npm run build
+      - run: python3 prepare.py --finish
+      - run: npx cap sync android
+      - run: chmod +x android/gradlew
+      - run: ./gradlew assembleDebug --no-daemon
+        working-directory: Source/Mobile/android
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Native Android install and launch
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: |
+            adb install Source/Mobile/android/app/build/outputs/apk/debug/app-debug.apk
+            adb shell am start -W -n org.nekoai.mobile/.MainActivity
+            python3 BuildScripts/android_smoke.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: NekoAI-Android-development-preview
+          if-no-files-found: warn
+          path: |
+            Source/Mobile/android/app/build/outputs/apk/debug/app-debug.apk
+            android-smoke.png
+            android-window.xml

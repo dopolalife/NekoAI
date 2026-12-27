@@ -20,3 +20,11 @@ Le animazioni erano state verificate nella revisione precedente sui 25 personagg
 Gli screenshot dei test in Tests/captures, quando presenti, rappresentano il frontend con bridge controllato. Non rappresentano un collegamento reale a un modello AI.
 
 Avvio nativo Mac: rilevata finestra NekoAI 990 × 701 px dopo il lancio della copia installata. La cattura della finestra non è riuscita; nessuno screenshot nativo della beta.2 viene dichiarato. Ollama non raggiungibile durante questa sessione: nessun test AI locale live dichiarato.
+
+## Beta mobile web 0.1.0-beta.1
+
+Superati compilazione TypeScript/Vite, 25 compagni con selezione singola, cinque sezioni su 360/390/430 px, pausa e ripresa del timer, salvataggio e riapertura delle note cifrate con passphrase, rifiuto della passphrase errata, assenza della chiave API da localStorage e risposta chat controllata nel test. Dopo aver corretto la navigazione iniziale della cache, superati anche riavvio offline dal service worker e riapertura delle note offline. Nessun test nativo Android/iOS o chiamata a provider reale dichiarato. Per i requisiti e i limiti vedere Source/Mobile/README.md.
+
+## Pubblicazione desktop e sito
+
+Release pubblica v0.1.0-beta.2 creata. DMG scaricato dall’URL pubblico e confrontato SHA-256 con l’originale: identici. GitHub Pages distribuito con esito success. Sito pubblico verificato HTTP 200 su 390 e 1440 px, 25 schede, Neko iniziale, URL effettivo della beta e download del pacchetto Neko confrontato byte per byte. Nessun errore JavaScript o HTTP del sito rilevato. Le piattaforme senza pacchetto verificato sono mostrate come non disponibili.

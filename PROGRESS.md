@@ -35,3 +35,9 @@ Superati compilazione TypeScript/Vite, 7 test Rust, controlli delle sei sezioni 
 Non sono stati verificati installer Windows/Linux o avvio Mac Intel su hardware reale. Mancano certificati Developer ID e notarizzazione. Aggiornamenti manuali. I social non sono stati modificati in questa sessione per assenza del controllo browser o di un connettore autorizzato; testi coordinati in Documentation/SOCIAL.md.
 
 Richiesta anche una versione per telefono. Avviato progetto separato React/Capacitor per Android, iOS e beta web installabile, mantenendo il desktop Tauri. Non è ancora una versione mobile collaudata o pubblicata negli store. Video di annuncio richiesti per la notte; orario e accesso alla programmazione social da verificare prima di dichiarare una pubblicazione programmata.
+
+## Prima pubblicazione verificata — 27 dicembre 2026
+
+Sorgenti caricati e release https://github.com/dopolalife/NekoAI/releases/tag/v0.1.0-beta.2 pubblicata con DMG Mac Universal e SHA256SUMS.txt. Download pubblico confrontato con l’originale: SHA-256 a16351d235d30d08ac5fdfa7f39c642534db7f17bf570c947777b0baf88e1de5. GitHub Pages attivo su https://dopolalife.github.io/NekoAI/; controllati HTTP 200, layout, catalogo, link della beta e pacchetto Neko su due larghezze. Non vengono offerti installer vuoti o non verificati.
+
+Beta mobile web completata e collaudata nel browser, con note cifrate, timer, 25 compagni, chat temporanea e uso offline. Progetti nativi Android e iOS generati e personalizzati; build native e telefoni fisici ancora da verificare. Predisposta pipeline Android con emulatore. Nessun App Store o Google Play attivo. Preparazione della pagina mobile e del relativo video di anteprima; programmazione social ancora da confermare tramite accesso autorizzato.

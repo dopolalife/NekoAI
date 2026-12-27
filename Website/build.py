@@ -60,3 +60,8 @@ else:
         print("Release snapshot unavailable:",err)
 with (site/'data.js').open('a') as out:
     out.write('neko.local='+json.dumps(local)+';neko.snapshot='+json.dumps(snapshot)+';\n')
+
+mobile=base/'Source/Mobile/dist'
+if (mobile/'index.html').is_file():
+    shutil.copytree(mobile,site/'mobile',dirs_exist_ok=True)
+    print('Mobile installable beta included')
