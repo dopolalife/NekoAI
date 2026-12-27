@@ -66,3 +66,9 @@ La prima build Android con SDK 36 ha superato compilazione, installazione e aper
 Il Reel mobile già programmato è stato aggiornato in posizione con la dicitura Bozza di APP, mantenendo job e orario. TikTok ancora non programmato.
 
 Richiesto un iPhone virtuale sul Mac. Xcode non è installato e simctl non è disponibile. Aperta la pagina ufficiale App Store; Dennis sta installando Xcode. Rimosse soltanto cache Rust rigenerabili dopo aver verificato copie identiche dell’app Mac; spazio disponibile passato da circa 10 a 14,5 GiB. Servono anche il runtime iOS e spazio adeguato. Predisposto avviatore per il Simulatore Apple, senza presentare una cornice web come iOS.
+
+## Sito: social e anteprima mobile
+
+Su richiesta di Dennis, sostituite le sigle IG/TK con icone SVG personalizzate Instagram e TikTok, coordinate con le schede e collegate ai profili reali. La CTA mobile ora dice Anteprima in sviluppo; avviso esplicito di bozza, test ancora necessari e assenza di release sugli store. Roadmap mobile aggiornata. Controlli del sito su quattro larghezze superati.
+
+La bozza Android 0.1.0-beta.2 ha superato compilazione, installazione e apertura su emulatore; ricevuta con versione e SHA-256 scaricata. Non è una release di produzione e usa la firma di sviluppo. Nessuna chiave permanente è stata creata o trasferita. Xcode installato e primo avvio completato; runtime iOS ancora da installare prima di poter dichiarare pronto l’iPhone virtuale.

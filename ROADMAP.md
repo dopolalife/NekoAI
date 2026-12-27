@@ -3,3 +3,12 @@
 2. Add signed updates, crash-safe document transactions, strengthened parser isolation and structured export.
 3. Expand speech recognition, image input, study tools and moderated character submissions. Preserve a single active character by default.
 4. Validate performance, permissions, rollback and migration before considering 1.0.
+
+
+## Mobile in sviluppo
+
+- Rifinire interfaccia, accessibilità e animazioni su schermi piccoli.
+- Collaudare la bozza Android su telefoni fisici e predisporre una firma di distribuzione stabile prima di una release finale.
+- Configurare il Simulatore iPhone con Xcode e verificare il progetto iOS.
+- Migliorare salvataggio, backup delle note e connessioni AI.
+- Mantenere l’anteprima tecnica esplicitamente distinta da un’app pronta per gli store.

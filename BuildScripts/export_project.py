@@ -38,6 +38,19 @@ for p in source.iterdir():
  if p.is_file() and not p.name.endswith('-raw.webm'):shutil.copy2(p,social/p.name)
 (social/'Audio').mkdir(exist_ok=True)
 shutil.copy2(workspace/'outputs/NekoAI-Social/Branding-v2/Video/NekoIA-Musica-originale.wav',social/'Audio/NekoIA-Musica-originale.wav')
+phone=workspace/'work/tools/NekoIA iPhone Virtuale.app'
+if (phone/'Contents/MacOS/NekoIAiPhone').is_file():
+    subprocess.run(['codesign','--verify','--deep','--strict',str(phone)],check=True)
+    tools=output/'Tools';tools.mkdir(exist_ok=True)
+    subprocess.run(['ditto',str(phone),str(tools/phone.name)],check=True)
+android=workspace/'work/android-beta2'
+report=android/'android-test-report.json'
+if report.exists() and json.loads(report.read_text()).get('version')=='0.1.0-beta.2':
+    apk=next(android.rglob('app-debug.apk'))
+    target=output/'Applications/Android';target.mkdir(parents=True,exist_ok=True)
+    shutil.copy2(apk,target/'NekoAI-Mobile_0.1.0-beta.2_android-development.apk')
+    shutil.copy2(report,target/'TEST_REPORT.json')
+    (target/'README.md').write_text('Bozza Android con firma di sviluppo. Installazione e avvio verificati su emulatore, non su telefono fisico. Nessuna release Google Play. Non è un pacchetto di produzione e gli aggiornamenti futuri possono richiedere reinstallazione. Usare dati di prova.\n')
 with (output/'Sito ufficiale.webloc').open('wb') as f:plistlib.dump({'URL':'https://dopolalife.github.io/NekoAI/'},f)
 launch=output/'Avvia NekoAI (Mac).app'
 if not launch.exists():launch.symlink_to('Applications/macOS/NekoAI.app',target_is_directory=True)
