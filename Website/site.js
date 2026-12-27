@@ -92,6 +92,7 @@ $('#search').oninput=$('#category').onchange=grid
 $('#favs').onclick=()=>{only=!only;$('#favs').setAttribute('aria-pressed',String(only));grid()}
 // Only link to files returned by the public GitHub Releases endpoint or a local build.
 const offline=location.protocol==='file:'
+if(offline)$('#mobile .primary').href='https://dopolalife.github.io/NekoAI/mobile/'
 const mobileDevice=/iPhone|iPad|Android/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
 const device=mobileDevice?'':/Win/.test(navigator.platform)?'Windows':/Mac/.test(navigator.platform)?'macOS':/Linux/.test(navigator.platform)?'Linux':''
 const platforms=['macOS','Windows','Linux'].sort((a,b)=>Number(b===device)-Number(a===device))

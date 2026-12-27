@@ -18,7 +18,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
   assert p.locator('.mobile-stages li').count()==3
   assert 'In sviluppo' in p.inner_text('#mobile')
   assert p.locator('.instagram-mark svg').count()==p.locator('.tiktok-mark svg').count()==1
-  assert p.locator('#mobile .primary').get_attribute('href')=='./mobile/'
+  assert p.locator('#mobile .primary').get_attribute('href')=='https://dopolalife.github.io/NekoAI/mobile/'
   p.locator('.mobile-preview img').scroll_into_view_if_needed()
   p.wait_for_function("document.querySelector('.mobile-preview img').naturalWidth===390")
   p.click('#next')
