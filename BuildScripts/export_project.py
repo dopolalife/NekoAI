@@ -38,11 +38,12 @@ for p in source.iterdir():
  if p.is_file() and not p.name.endswith('-raw.webm'):shutil.copy2(p,social/p.name)
 (social/'Audio').mkdir(exist_ok=True)
 shutil.copy2(workspace/'outputs/NekoAI-Social/Branding-v2/Video/NekoIA-Musica-originale.wav',social/'Audio/NekoIA-Musica-originale.wav')
-draft=workspace/'outputs/NekoAI-Social/iOS-App-Draft-2026-12-27'
-if (draft/'VIDEO_CHECK.json').is_file():
-    target=output/'Social/iOS-App-Draft-2026-12-27';target.mkdir(parents=True,exist_ok=True)
-    for p in draft.iterdir():
-        if p.is_file() and p.suffix in ('.mp4','.mov','.png','.txt','.md','.json'):shutil.copy2(p,target/p.name)
+for name in ('iOS-App-Draft-2026-12-27','iOS-App-Publish-2026-12-27'):
+    media=workspace/'outputs/NekoAI-Social'/name
+    if (media/'VIDEO_CHECK.json').is_file():
+        target=output/'Social'/name;target.mkdir(parents=True,exist_ok=True)
+        for p in media.iterdir():
+            if p.is_file() and p.suffix in ('.mp4','.mov','.png','.txt','.md','.json'):shutil.copy2(p,target/p.name)
 phone=workspace/'work/tools/NekoIA iPhone Virtuale.app'
 if (phone/'Contents/MacOS/NekoIAiPhone').is_file():
     subprocess.run(['codesign','--verify','--deep','--strict',str(phone)],check=True)

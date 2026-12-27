@@ -88,3 +88,9 @@ Su richiesta di Dennis, registrata una nuova bozza Reel della vera app iOS: 18 s
 Per avere la beta sugli iPhone reali tramite TestFlight manca la configurazione Apple Developer/App Store Connect e la firma autorizzata. Nessun abbonamento acquistato né IPA presentata come installabile. Interazione vocale in roadmap; il microfono non è stato attivato o collaudato.
 
 Completata anche la build Release del Simulatore, installata tramite avviatore e verificata visivamente. L’avviatore ora include la build iOS ottimizzata e può reinstallarla e aprirla senza terminale su questo Mac con Xcode e runtime disponibili. Restano da collaudare i telefoni fisici e l’invio TestFlight.
+
+## Pubblicazione Reel dell’app iOS
+
+Dennis ha richiesto il montaggio e la pubblicazione della nuova bozza. Creato un montaggio di 18 secondi con dettaglio della mascotte, dissolvenza nella vera app, testi nella zona alta e musica originale. Decodificati 540 fotogrammi senza errori; controllati quattro fotogrammi e il download pubblico del file finale, identico all’originale. Nessun credito personale nel video o nella caption.
+
+Pubblicato su Instagram @urnekoapp con Upload-Post, richiesta d6a835badc004656be98df37a5476413: stato completed, risultato Instagram success, post 18096186599239781. Link https://www.instagram.com/reel/DheAiZtoFvR/. TikTok non collegato al connettore: nessuna pubblicazione TikTok effettuata. Il precedente job mobile web non è stato modificato. La caption chiarisce che si tratta del Simulatore iPhone e che l’app non è su App Store.
