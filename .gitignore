@@ -10,3 +10,14 @@ __pycache__/
 Applications/
 Installers/
 **/gen/schemas/
+Website/data.js
+Website/media/offline/
+Website/mobile/
+Source/Mobile/ios/App/App/public/
+Source/Mobile/android/app/src/main/assets/public/
+Source/Mobile/android/.gradle/
+Source/Mobile/android/app/build/
+Source/Mobile/android/build/
+Source/Mobile/android/local.properties
+Tests/captures/
+Website/captures/

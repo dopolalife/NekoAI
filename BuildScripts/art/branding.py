@@ -47,7 +47,7 @@ def scene():
             d.rectangle((x,j,x+37,j+10),'#312859')
     return sky
 def paste(img,i,a,f,x,y):
-    tile=sheets[i].crop((64*f,64*a,64*(f+1),64*(a+1)))
+    tile=sheets[i].crop((96*f,96*a,96*(f+1),96*(a+1))).resize((64,64),0)
     img.paste(tile,(x,y),tile)
 def wordmark(img):
     # Hand-built pixel lettering
@@ -63,12 +63,12 @@ def frame(t):
     img=scene()
     wordmark(img)
     for j,(i,action) in enumerate([(0,15),(1,4),(2,25),(5,23),(15,27),(3,3),(4,10)]):
-        paste(img,i,action,(t+j)%8,-2+j*56,118-(7 if i==4 else 0))
-    paste(img,11,0,t%8,270,24)
+        paste(img,i,action,(t+j)%24,-2+j*56,118-(7 if i==4 else 0))
+    paste(img,11,0,t%24,270,24)
     return img
 frame(2).resize((1200,630),Image.Resampling.NEAREST).save(target/'banner.png')
-frames=[frame(t).resize((800,420),Image.Resampling.NEAREST) for t in range(8)]
-frames[0].save(target/'companions.gif',save_all=True,append_images=frames[1:],duration=120,loop=0,disposal=1)
+frames=[frame(t).resize((800,420),Image.Resampling.NEAREST) for t in range(24)]
+frames[0].save(target/'companions.gif',save_all=True,append_images=frames[1:],duration=50,loop=0,disposal=1)
 with wave.open(str(root/'Sounds/chime.wav'),'wb') as sound:
     sound.setparams((1,2,22050,0,'NONE','not compressed'))
     for i in range(22050):

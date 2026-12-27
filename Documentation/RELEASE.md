@@ -1,0 +1,9 @@
+# Preparare un aggiornamento
+
+1. Aggiorna versioni Cargo, tauri.conf.json, Cargo.lock e changelog. Per Windows imposta una versione numerica crescente in tauri.windows.conf.json.
+2. Verifica i test Rust e TypeScript, la matrice di installazione, il funzionamento offline e gli archivi preesistenti. Usa dati sintetici. Compila in una cartella pulita.
+3. Il workflow Native packages esegue i test e crea gli artefatti per piattaforma. Se il runner macOS non è disponibile usa BuildScripts/macOS.sh su un Mac con Command Line Tools, Rust e Node 24. Controlla le licenze di dipendenze e modelli. Non includere dotfile, token, archivi personali, file di sviluppo o certificati.
+4. Scarica i pacchetti della stessa revisione. Verifica le firme, prova l'installazione su ciascun sistema e produci SHA256SUMS.txt con shasum -a 256 sui singoli file. Un hash rileva differenze ma non autentica l'editore. Per una release firmata occorrono certificato Developer ID, notarizzazione e certificato Windows gestiti esternamente. Non includere segreti nel repository.
+5. Crea una release preliminare su GitHub con tag vX.Y.Z-beta.N sul commit verificato, aggiungi artefatti e checksum, descrivi le prove realmente eseguite e i limiti. Verifica con un nuovo download e confronto delle impronte. Non marcare stabile prima dei test su hardware reale.
+6. Dopo l'approvazione del sito, usa Pages con origine GitHub Actions e avvia manualmente Website. La versione online interroga l'API Releases e usa un elenco di riserva generato durante la build. Ripeti il deploy per aggiornare la riserva. Testa tutti i collegamenti.
+7. L’aggiornamento dell’app in questa beta è manuale. Un aggiornamento automatico futuro richiede un canale con firma dedicata e verifica prima dell’installazione. Non sostituire la verifica con un semplice hash.

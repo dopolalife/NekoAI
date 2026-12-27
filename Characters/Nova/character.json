@@ -4,8 +4,8 @@
   "personality": "Ingegnere preciso, verifica il codice passo per passo.",
   "author": "NekoAI",
   "license": "MIT",
-  "columns": 8,
+  "columns": 24,
   "rows": 41,
-  "fps": 8,
+  "fps": 20,
   "asset": "../../Assets/Sprites/Nova.png"
 }

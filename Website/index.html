@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NekoAI • Download per macOS, Windows e Linux</title>
+<meta name="description" content="Scarica NekoAI, il compagno desktop gratuito e open source. Scegli tra 25 personaggi animati, chatta in locale con Ollama e organizza i tuoi documenti.">
+<meta property="og:title" content="NekoAI • Il tuo compagno AI sul desktop">
+<meta property="og:description" content="25 personaggi animati per il tuo desktop. Chat locale, documenti e concentrazione.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="media/banner.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/icon.png">
+<link href="style.css" rel="stylesheet">
+<link href="polish.css" rel="stylesheet">
+<script defer src="data.js"></script><script defer src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to content">Vai al contenuto</a>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M20 4l-1.5 1.5m-13 13L4 20"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M8 21h8m-4-4v4"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2c2 2 5 3 8 3v7c0 5-5 8-8 10-3-2-8-5-8-10V5c3 0 6-1 8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="paw" viewBox="0 0 24 24"><ellipse cx="9" cy="5" rx="1.7" ry="2.5"/><ellipse cx="15" cy="5" rx="1.7" ry="2.5"/><ellipse cx="4" cy="10" rx="1.7" ry="2.4"/><ellipse cx="20" cy="10" rx="1.7" ry="2.4"/><path d="M6 16c3-4 3-6 6-6s3 2 6 6c2 3 0 6-3 5q-3-1-6 0c-3 1-5-2-3-5Z"/></symbol>
+<symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M4 20V6c0-2 1-3 3-3h11c2 0 3 1 3 3v9c0 2-1 3-3 3H8l-4 3Z"/><path d="M8 8h9m-9 5h6"/></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M3 19V5c0-1 1-2 2-2h5l3 3h6c2 0 2 1 2 3v10c0 1-1 2-2 2H5c-1 0-2-1-2-2Z"/><path d="M4 10h16"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+</defs></svg>
+<header><nav>
+<a href="#main" class="brand"><img src="media/icon.png" width="38" height="38" alt="">Neko<span>AI</span></a>
+<div class="links"><a href="#features" data-en="Features">Funzioni</a><a href="#store" data-en="Characters">Personaggi</a><a href="#getting-started" data-en="Get started">Primi passi</a><a href="#faq">FAQ</a></div>
+<div class="tools"><button id="theme" aria-label="Tema / Theme"></button><button id="lang" aria-label="Cambia lingua / Change language">EN</button></div>
+<a class="primary" href="#downloads"><svg><use href="#down"/></svg><span data-en="Download">Scarica</span></a>
+<button id="menu" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+</nav></header>
+<main id="main">
+<section class="hero">
+<div class="intro">
+<div class="release"><i></i><span data-en="Your space. Your companion.">Il tuo spazio. Il tuo compagno.</span><span class="ver">0.1.0 beta.2</span></div>
+<h1 data-en="A little presence.<br><em>A desktop that feels yours.</em>">Una piccola presenza.<br><em>Un desktop più tuo.</em></h1>
+<p data-en="Meet 25 original companions. Choose who joins you, connect a local AI model and find your rhythm between work, study and a well-earned break.">Conosci 25 compagni originali. Scegli chi ti accompagna, collega un modello AI locale e trova il tuo ritmo tra lavoro, studio e una pausa meritata.</p>
+<div id="quick" aria-live="polite"></div>
+<div class="hero-trust"><span><svg><use href="#shield"/></svg><span data-en="Local by default">Locale per scelta</span></span><span data-en="No account required">Nessun account richiesto</span><span data-en="Free &amp; open source">Gratis e open source</span></div>
+</div>
+<div class="spot">
+<span class="preview-label" data-en="YOUR COMPANION · INTERACTIVE PREVIEW">IL TUO COMPAGNO · ANTEPRIMA INTERATTIVA</span>
+<div id="petals" aria-hidden="true"></div>
+<div class="hello"><span></span><svg viewBox="0 0 11 9"><path d="M1 1h1V0h2v1h1v1h1V1h1V0h2v1h1v1h1v2h-1v1H9v1H8v1H7v1H6v1H5V8H4V7H3V6H2V5H1V4H0V2h1Z"/></svg></div>
+<button id="actor" aria-label="Salta / Jump" class="sprite"></button>
+<div class="select"><button id="prev" aria-label="Indietro / Previous"><svg><use href="#arrow"/></svg></button><strong id="active" aria-live="polite"></strong><button id="next" aria-label="Avanti / Next"><svg><use href="#arrow"/></svg></button></div>
+</div>
+</section>
+<div class="facts">
+<div><svg><use href="#monitor"/></svg><div><strong data-en="Local AI">AI locale</strong><span data-en="With Ollama">Con Ollama</span></div></div>
+<div><svg><use href="#paw"/></svg><div><strong data-en="25 characters">25 personaggi</strong><span data-en="All included">Tutti inclusi</span></div></div>
+<div><svg><use href="#shield"/></svg><div><strong data-en="No account">Nessun account</strong><span data-en="No ads or tracking">Niente pubblicità o tracciamento</span></div></div>
+<div><svg><use href="#code"/></svg><div><strong>Open source</strong><span data-en="MIT license">Licenza MIT</span></div></div>
+</div>
+<section class="wrap" id="downloads">
+<small>Download</small>
+<h2 data-en="A new companion.<br>In a few clicks.">Un nuovo compagno.<br>In pochi clic.</h2>
+<p data-en="Choose your operating system and check the available packages. The Mac beta includes Apple Silicon and Intel in one app.">Scegli il tuo sistema operativo e controlla i pacchetti disponibili. La beta Mac include Apple Silicon e Intel in una sola app.</p>
+<div id="versions" aria-live="polite"></div>
+<p class="notice" data-en="Beta packages may lack a trusted signature. If installation is blocked, keep system protections enabled. Local chat requires Ollama and a separate model download.">I pacchetti beta possono essere privi di firma riconosciuta. Se l’installazione viene bloccata, mantieni attive le protezioni di sistema. Per la chat locale servono Ollama e un modello da scaricare a parte.</p>
+</section>
+<section class="wrap" id="getting-started">
+<div class="section-heading"><small data-en="Get started">Primi passi</small><h2 data-en="Your desktop.<br>Your own rhythm.">Il tuo desktop.<br>Al tuo ritmo.</h2><p data-en="Start with a companion. Set up AI whenever you need it.">Comincia da un personaggio. Configura l’AI quando ti serve.</p></div>
+<div class="setup-steps">
+<article><span class="step-number">01</span><svg><use href="#down"/></svg><h3 data-en="Install the beta">Installa la beta</h3><p data-en="Use the download section to find a package for your computer and its installation notes.">Nella sezione download trovi i pacchetti disponibili per il tuo computer e le note di installazione.</p><a href="#downloads" data-en="See downloads ↗">Vai ai download ↗</a></article>
+<article><span class="step-number">02</span><svg><use href="#paw"/></svg><h3 data-en="Meet your companion">Scegli il tuo compagno</h3><p data-en="Choose one of 25 original characters. Change its name, style, voice and animation settings in the app.">Scegli tra 25 personaggi originali. Nell’app puoi modificare nome, stile, voce e impostazioni delle animazioni.</p><a href="#store" data-en="Explore the collection ↗">Esplora la collezione ↗</a></article>
+<article><span class="step-number">03</span><svg><use href="#chat"/></svg><h3 data-en="Make room for ideas">Fai spazio alle idee</h3><p data-en="Connect Ollama and a local model for AI chat. Characters, notes and focus tools work without an AI model.">Collega Ollama e un modello locale per la chat AI. Personaggi, note e timer funzionano anche senza un modello AI.</p><a href="https://ollama.com/download" target="_blank" rel="noopener noreferrer" data-en="Get Ollama ↗">Scopri Ollama ↗</a></article>
+</div></section>
+<section class="wrap" id="features">
+<div class="featurecopy">
+<small data-en="Features">Funzioni</small>
+<h2 data-en="A helping paw, one click away.">Una zampa in più, a portata di clic.</h2>
+<div class="features">
+<article><svg><use href="#chat"/></svg><h3 data-en="Chat with your companion">Parla con il tuo compagno</h3><p data-en="Click the character to ask a question. Connect Ollama to chat locally and listen to replies.">Fai clic sul personaggio per chiedere aiuto. Collega Ollama per chattare in locale e ascoltare le risposte.</p></article>
+<article><svg><use href="#folder"/></svg><h3 data-en="Organize documents">Riordina i documenti</h3><p data-en="Drop files onto the character. Review names and folders before copying. Originals stay in place.">Trascina i file sul personaggio. Controlla nomi e cartelle prima di confermare le copie. Gli originali restano dove sono.</p></article>
+<article><svg><use href="#clock"/></svg><h3 data-en="Make time for focus">Trova il tuo ritmo</h3><p data-en="Start a focus timer, take notes and check off tasks. Your companion keeps quiet as you work.">Avvia il timer, prendi appunti e spunta le attività. Durante la concentrazione il tuo compagno resta tranquillo.</p></article>
+</div></div>
+<div id="showcase"></div>
+</section>
+<section class="wrap" id="store">
+<div class="sprite" id="walker" aria-hidden="true"></div>
+<small>Character Store</small>
+<h2 data-en="Who’s joining you today?">Chi ti fa compagnia oggi?</h2>
+<p data-en="All 25 are free and included. Open a card to try out different moves and download a .nekopack.">Tutti e 25 gratuiti e già inclusi nell’app. Seleziona un personaggio per provare le animazioni e scaricare il file .nekopack.</p>
+<div class="filters"><input type="search" id="search" placeholder="Cerca per nome" aria-label="Nome / Name"><select id="category" aria-label="Categoria / Category"></select><button class="ghost" id="favs" aria-pressed="false" data-en="♡ Favorites">♡ Preferiti</button><span id="store-count" aria-live="polite"></span></div>
+<div id="grid"></div>
+</section>
+<section class="wrap" id="privacy"><div>
+<small>Privacy</small><h2 data-en="You choose where to chat.">Decidi tu dove chattare.</h2></div>
+<div><h3 data-en="On your computer">Sul tuo computer</h3><p data-en="Use a local Ollama model for offline chat. History is encrypted on your device. Temporary chats stay out of saved history.">Con un modello locale di Ollama puoi chattare offline. La cronologia è cifrata sul dispositivo. Le chat temporanee restano fuori dalla cronologia salvata.</p>
+<h3 data-en="Optional online services">Servizi online facoltativi</h3><p data-en="If you select a remote provider, NekoAI asks before sending your message, recent context and attached text. API fees may apply.">Se scegli un provider remoto, NekoAI chiede conferma prima di inviare il messaggio, il contesto recente e gli allegati testuali. Le API possono avere un costo.</p></div></section>
+<section class="wrap" id="faq">
+<div><small>FAQ</small><h2 data-en="Frequently asked questions">Domande frequenti</h2></div><div id="questions"></div>
+</section>
+<section class="wrap" id="community"><div class="section-heading"><small data-en="Behind the scenes">Dietro le quinte</small><h2 data-en="Follow the world<br>of NekoIA.">Segui il mondo<br>di NekoIA.</h2><p data-en="Characters, previews and updates from the NekoAI project. Meet us as @urnekoapp on Instagram and TikTok.">Personaggi, anteprime e aggiornamenti del progetto NekoAI. Ci trovi come @urnekoapp su Instagram e TikTok.</p></div><div class="social-cards">
+<a href="https://www.instagram.com/urnekoapp/" target="_blank" rel="noopener noreferrer"><span class="social-mark">IG</span><div><h3>Instagram</h3><p data-en="Artwork, carousels and new companions.">Illustrazioni, caroselli e nuovi compagni.</p><strong>@urnekoapp ↗</strong></div></a>
+<a href="https://www.tiktok.com/@urnekoapp" target="_blank" rel="noopener noreferrer"><span class="social-mark">TK</span><div><h3>TikTok</h3><p data-en="Animations and little moments on your desktop.">Animazioni e piccoli momenti sul desktop.</p><strong>@urnekoapp ↗</strong></div></a>
+</div></section>
+</main>
+<footer class="wrap"><a href="#main" class="brand"><img src="media/icon.png" width="32" height="32" alt="">Neko<span>AI</span></a><span class="byline" data-en="A project by Barboni Dennis">Un progetto di Barboni Dennis</span><a href="https://github.com/dopolalife/NekoAI">GitHub ↗</a><a href="#privacy">Privacy</a><a href="#downloads">Download</a><button id="auto-theme" class="textlink" data-en="Automatic theme">Tema automatico</button></footer>
+<dialog aria-labelledby="petName"><button id="close" aria-label="Chiudi / Close">×</button><div class="sprite" id="model"></div><h2 id="petName"></h2><p></p><select id="motion" aria-label="Animazione / Animation"></select><div class="actions"><a class="primary" download>.nekopack ↓</a><button id="star" class="ghost" aria-label="Preferiti / Favorites"></button></div></dialog>
+</body></html>

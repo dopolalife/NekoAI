@@ -1,2 +1,37 @@
 # NekoAI • 0.1.0-beta.1
 Completati analisi foxAI, asset, 25 pacchetti e sito. Integrati moduli documenti, chat e archivio cifrato. Test iniziali Rust superati. Repository pubblico creato. In corso compilazione e integrazione frontend. Nessuna firma Developer ID disponibile.
+
+## Aggiornamento grafico
+25 personaggi ridisegnati, con 41 cicli da 24 fotogrammi di 96 × 96 px ciascuno. Ritratti e cicli di riposo separati per la galleria. Neko è il primo personaggio sul sito. Sono stati aggiornati i pacchetti, il filmato e i crediti. I test sui 24.600 fotogrammi e il confronto degli asset sono superati. Compilazione universale Mac, firma ad hoc e immagine disco verificate. Il sito non è stato pubblicato. Restano da verificare la distribuzione firmata, gli altri sistemi e le prestazioni su hardware diverso.
+
+## Identità social e primo video
+
+Creati foto profilo e banner originali con ImageGen, con la scritta NekoIA richiesta da Dennis. File finali, prompt e istruzioni in outputs/NekoAI-Social/Branding-v2 della cartella di lavoro. Pubblicati e verificati visivamente foto, nome NekoIA e bio sul profilo TikTok https://www.tiktok.com/@urnekoapp. Il nome utente è stato scelto direttamente da Dennis. Nell’editor web esaminato non è presente un campo banner, quindi il banner resta un file disponibile.
+
+Completato il primo video verticale di 20 secondi, 1080 × 1920 a 30 fps, con illustrazioni ferme, sprite animati reali dell’app, screenshot della beta e musica sintetizzata originale. Verificata la decodifica completa di 600 fotogrammi H.264 con audio AAC e controllati visivamente quattro fotogrammi estratti dal file finale. Il video non è stato pubblicato. Lavoro fermato dopo la consegna su richiesta di Dennis.
+
+## Invio del primo video a TikTok
+
+Video inviato su richiesta di Dennis con caption italiana, emoji, hashtag e audio Spectacular Moment aggiunto in TikTok Studio. Link assegnato https://www.tiktok.com/@urnekoapp/video/7722276033633848598. Elaborazione terminata e stato Content under review. La visibilità risulta Private anche dopo la selezione Public. Pubblicazione pubblica non ancora verificata. Non sono stati creati duplicati. La posizione del brano nelle tendenze non è stata verificata.
+
+## Instagram NekoIA
+
+Profilo https://www.instagram.com/urnekoapp/ aggiornato con nome NekoIA, avatar e bio professionale. Su richiesta dell’utente, nessun credito personale nei nuovi post e nel Reel. Carosello originale di quattro immagini generato con ImageGen, con testi alternativi, pubblicato e confermato da Instagram. Reel di 18 secondi, 1080 × 1920 a 30 fps, con animazioni originali dell’app e musica sintetizzata originale, pubblicato e confermato da Instagram. Decodifica completa di 540 fotogrammi e audio AAC verificata, fotogrammi controllati visivamente. Profilo ricaricato, foto, nome, bio e due post verificati visivamente. Materiali, caption, prompt e link in outputs/NekoAI-Social/Branding-v2/Instagram.
+
+## Profilo Business e anteprima sito
+
+Instagram urnekoapp convertito in Business, categoria Software visibile, senza recapiti pubblici aggiunti. Nome, foto, bio e contenuti conservati. Il sito previsto su GitHub Pages restituisce HTTP 404 e l’elenco pubblico delle release è vuoto. Il campo Website di Instagram resta disabilitato da desktop e richiede l’app mobile. Nessun link non funzionante inserito. Creato un teaser del sito di 16 secondi, 1080 × 1920 a 30 fps, con originali asset grafici e animazioni del progetto, senza credito personale. La nuova generazione audio non è partita, quindi è stato usato un brano esistente con licenza CC BY 4.0, Monkeys Spinning Monkeys di Kevin MacLeod, scaricato dalla fonte ufficiale e attribuito nelle caption. Verificata la decodifica di 480 fotogrammi e audio AAC, con normalizzazione e dissolvenze. Reel pubblicato e confermato da Instagram https://www.instagram.com/urnekoapp/reel/DhSiKfisMP0/. TikTok preparato con nuova musica, caption e copertina, ma il controllo preventivo ha restituito un errore in due tentativi. La revisione automatica ha bloccato l’invio senza esito del controllo. Richiesta autorizzazione esplicita, caricamento conservato aperto, pubblicazione TikTok non confermata.
+
+## Conferma pubblicazione TikTok anteprima sito
+
+Dennis ha autorizzato esplicitamente l’invio senza esito del controllo preventivo. Il video è stato inviato tramite il normale flusso TikTok. Dopo Content under review, TikTok Studio ha mostrato data e visibilità Public. Link verificato nell’interfaccia https://www.tiktok.com/@urnekoapp/video/7722463531823566102. Nessun duplicato creato. La nuova musica è Monkeys Spinning Monkeys di Kevin MacLeod, CC BY 4.0, con credito nelle caption e modifica del montaggio documentata. Instagram confermato https://www.instagram.com/urnekoapp/reel/DhSiKfisMP0/. Restano il sito ancora HTTP 404 e il link Instagram che richiede l’app mobile.
+
+## Revisione beta.2 — 27 dicembre 2026
+
+Completati nuovo stile dell’app, icona Neko originale, schermata personaggi, etichette accessibili, ricerca vuota, stato reale del modello locale e modifica dei messaggi senza duplicazione. I nuovi utenti iniziano con Neko; le scelte già salvate sono mantenute. Sito coordinato con primi passi, temi automatici, galleria e collegamenti social. Credito personale nelle informazioni dell’app e nel footer; nessun nuovo credito personale nei materiali social.
+
+Superati compilazione TypeScript/Vite, 7 test Rust, controlli delle sei sezioni desktop su tre larghezze e sito su quattro larghezze. Chat e stato AI verificati mediante bridge di test, non mediante chiamate reali ai provider esterni. Compilata beta Mac universale, applicata e verificata firma ad hoc, creato e verificato il DMG, provata la copia di installazione dal volume in sola lettura. Avvio nativo confermato dalla presenza della finestra principale sul Mac; acquisizione della finestra non disponibile nell’ambiente. Ollama non era raggiungibile in questa sessione. Vedi Documentation/TEST_REPORT.md.
+
+Non sono stati verificati installer Windows/Linux o avvio Mac Intel su hardware reale. Mancano certificati Developer ID e notarizzazione. Aggiornamenti manuali. I social non sono stati modificati in questa sessione per assenza del controllo browser o di un connettore autorizzato; testi coordinati in Documentation/SOCIAL.md.
+
+Richiesta anche una versione per telefono. Avviato progetto separato React/Capacitor per Android, iOS e beta web installabile, mantenendo il desktop Tauri. Non è ancora una versione mobile collaudata o pubblicata negli store. Video di annuncio richiesti per la notte; orario e accesso alla programmazione social da verificare prima di dichiarare una pubblicazione programmata.
