@@ -94,3 +94,11 @@ Completata anche la build Release del Simulatore, installata tramite avviatore e
 Dennis ha richiesto il montaggio e la pubblicazione della nuova bozza. Creato un montaggio di 18 secondi con dettaglio della mascotte, dissolvenza nella vera app, testi nella zona alta e musica originale. Decodificati 540 fotogrammi senza errori; controllati quattro fotogrammi e il download pubblico del file finale, identico all’originale. Nessun credito personale nel video o nella caption.
 
 Pubblicato su Instagram @urnekoapp con Upload-Post, richiesta d6a835badc004656be98df37a5476413: stato completed, risultato Instagram success, post 18096186599239781. Link https://www.instagram.com/reel/DheAiZtoFvR/. TikTok non collegato al connettore: nessuna pubblicazione TikTok effettuata. Il precedente job mobile web non è stato modificato. La caption chiarisce che si tratta del Simulatore iPhone e che l’app non è su App Store.
+
+## TikTok: sito oggi, app mobile domani — 28 dicembre 2026
+
+Disponibile il controllo del browser. Verificato l’account @urnekoapp dalla voce Profile e dal pulsante Edit profile; utilizzato TikTok Studio ufficiale, senza modificare il piano del connettore.
+
+Su richiesta aggiornata di Dennis, pubblicato oggi il video del sito: https://www.tiktok.com/@urnekoapp/video/7724166550751628566. TikTok Studio mostra la caption del sito online, durata 20 secondi, data 28 dicembre e visibilità Public. Programmato invece il video dell’app iOS per domani 29 dicembre 2026 alle 20:30, fuso Roma (GMT+1); riga del post 7724141809106046230 con caption corretta e durata 18 secondi. Non è una pubblicazione già avvenuta. Entrambi i controlli preventivi hanno restituito No issues found.
+
+Audio originale del progetto; video sito convertito in AAC 48 kHz per compatibilità. Nessun brano esterno aggiunto. La revisione automatica ha bloccato l’attivazione dell’etichetta AI-generated, ritenuta potenzialmente inesatta per la registrazione dell’app. L’etichetta è rimasta disattivata e il lavoro è stato completato senza quella modifica. Ricevute prive di credenziali in Social/TikTok-Launch-2026-12-28 della consegna. Pubblicazioni Instagram precedenti non modificate.

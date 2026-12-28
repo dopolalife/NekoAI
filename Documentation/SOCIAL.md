@@ -49,3 +49,7 @@ TikTok non è stato programmato: la pubblicazione TikTok è esclusa dal piano gr
 Montaggio finale pubblicato su Instagram @urnekoapp: https://www.instagram.com/reel/DheAiZtoFvR/. Verifica Upload-Post: completed e risultato Instagram success, richiesta d6a835badc004656be98df37a5476413, post 18096186599239781. Durata 18 secondi, registrazione reale dell’app nel Simulatore iPhone, musica originale del progetto. Caption e diciture esplicite di beta in sviluppo; nessun credito personale. TikTok non collegato: non pubblicato. Il precedente Reel mobile web programmato non è stato modificato.
 
 Materiali nella consegna: Social/iOS-App-Publish-2026-12-27, inclusi caption, cover, file MP4 e ricevuta Publication.json priva di credenziali e indirizzi email.
+
+## TikTok verificato — 28 dicembre 2026
+
+Il connettore non era collegato a TikTok; usato il browser già autenticato in TikTok Studio, senza acquistare servizi o esportare credenziali. Il video del sito è pubblico: https://www.tiktok.com/@urnekoapp/video/7724166550751628566. Il video nativo dell’app è programmato per il **29 dicembre 2026 alle 20:30 Europe/Rome**; ID 7724141809106046230. Verificati titolo, durata, orario e fuso nella tabella dei contenuti. La programmazione futura non equivale a una pubblicazione avvenuta. Le ricevute e i materiali sono in Social/TikTok-Launch-2026-12-28.

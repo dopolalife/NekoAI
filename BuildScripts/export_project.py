@@ -38,9 +38,9 @@ for p in source.iterdir():
  if p.is_file() and not p.name.endswith('-raw.webm'):shutil.copy2(p,social/p.name)
 (social/'Audio').mkdir(exist_ok=True)
 shutil.copy2(workspace/'outputs/NekoAI-Social/Branding-v2/Video/NekoIA-Musica-originale.wav',social/'Audio/NekoIA-Musica-originale.wav')
-for name in ('iOS-App-Draft-2026-12-27','iOS-App-Publish-2026-12-27'):
+for name in ('iOS-App-Draft-2026-12-27','iOS-App-Publish-2026-12-27','TikTok-Launch-2026-12-28'):
     media=workspace/'outputs/NekoAI-Social'/name
-    if (media/'VIDEO_CHECK.json').is_file():
+    if (media/'VIDEO_CHECK.json').is_file() or (media/'Publication.json').is_file():
         target=output/'Social'/name;target.mkdir(parents=True,exist_ok=True)
         for p in media.iterdir():
             if p.is_file() and p.suffix in ('.mp4','.mov','.png','.txt','.md','.json'):shutil.copy2(p,target/p.name)
